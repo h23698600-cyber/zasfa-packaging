@@ -11,34 +11,167 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
   <style>
+    :root {
+      --room-color: #782956;
+      --ink: #1d222b;
+      --muted: #4b4f57;
+      --panel: rgba(246, 246, 246, 0.94);
+      --divider: rgba(29, 34, 43, 0.11);
+      --arrow-yellow: #ffe100;
+      --arrow-ink: #16140a;
+    }
+
+    body {
+      font-family: "Albert Sans", Arial, sans-serif;
+      background-color: var(--room-color);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.72) 100%);
+      background-size: 24px 24px, 100% 100%;
+      background-attachment: fixed;
+      color: var(--ink);
+      transition: background-color 0.7s cubic-bezier(0.51, 0, 0, 0.98);
+    }
+
+    .top-spec-bar {
+      background: rgba(15, 16, 20, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .top-spec-links a { color: #ffffff; }
+
+    .site-header {
+      background: rgba(15, 16, 20, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .brand-name { color: #ffffff; letter-spacing: -0.02em; }
+    .brand-loc { color: rgba(255, 255, 255, 0.74); }
+
+    .nav-actions .btn-outline {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 540;
+    }
+    .nav-actions .btn-outline:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+    .nav-actions .btn-primary {
+      background: var(--arrow-yellow);
+      color: var(--arrow-ink);
+      border: none;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .nav-actions .btn-primary:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
     .catalog-hero {
-      padding: 3.5rem 0 2.75rem;
+      padding: 3.5rem 0 2.25rem;
+      background: transparent !important;
+      border: none !important;
+    }
+    .catalog-hero .eyebrow {
+      color: var(--arrow-yellow);
+      letter-spacing: 0.12em;
     }
     .catalog-hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 3.8vw, 3.2rem);
-      line-height: 1.08;
+      font-family: "Albert Sans", Arial, sans-serif;
+      font-weight: 600;
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      line-height: 1.04;
       letter-spacing: -0.03em;
       margin: 0.75rem 0 1rem;
-      max-width: 24ch;
+      max-width: 22ch;
+      color: #ffffff;
     }
     .catalog-hero h1 .highlight {
-      color: var(--accent-copper);
+      color: var(--arrow-yellow);
     }
     .catalog-lead {
-      color: var(--ink-secondary);
-      max-width: 60ch;
-      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 58ch;
+      font-size: 1.05rem;
+      line-height: 1.55;
     }
+
+    .catalog-filters {
+      gap: 0.6rem;
+    }
+    .filter-pill {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      font-weight: 540;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .filter-pill:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+    .filter-pill.is-active {
+      background: var(--arrow-yellow);
+      color: var(--arrow-ink);
+      border-color: var(--arrow-yellow);
+      font-weight: 650;
+    }
+
+    .product-card {
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      box-shadow: 0 18px 42px rgba(10, 12, 18, 0.16);
+    }
+    .product-card:hover {
+      box-shadow: 0 24px 54px rgba(10, 12, 18, 0.24);
+    }
+    .product-tag {
+      background: var(--arrow-yellow);
+      color: var(--arrow-ink);
+      font-weight: 650;
+      border-radius: 999px;
+    }
+    .product-meta {
+      border-top: 1px solid var(--divider);
+    }
+    .btn-copper {
+      background: var(--arrow-yellow);
+      color: var(--arrow-ink);
+      border: none;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .btn-copper:hover {
+      filter: brightness(0.95);
+    }
+
+    .site-footer {
+      background: rgba(15, 16, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
     .quickview-img-wrap {
       background: #ffffff;
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
+      border: 1px solid var(--divider);
+      border-radius: 12px;
       padding: 1rem;
       margin: 1rem 0;
       text-align: center;
@@ -461,6 +594,20 @@
       qvCloseBtn.addEventListener('click', closeQv);
       qvModal.addEventListener('click', (e) => {
         if (e.target === qvModal) closeQv();
+      });
+
+      const roomColors = {
+        all: '#782956',
+        mono: '#033878',
+        corrugated: '#593429',
+        rigid: '#5b44a7',
+        window: '#782956',
+      };
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const cat = pill.getAttribute('data-filter') || 'all';
+          document.documentElement.style.setProperty('--room-color', roomColors[cat] || '#782956');
+        });
       });
     });
   </script>

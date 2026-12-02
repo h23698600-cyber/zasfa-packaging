@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zasfa Packaging® | Faridabad Plant Showcase</title>
+  <meta
+    name="description"
+    content="Zasfa Packaging, Sector 31, Faridabad: Heidelberg Speedmaster offset printing, VIG.GRAPHICS corrugation, UV lamination, and solar-powered manufacturing."
+  />
+  <link rel="icon" href="data:," />
+  <link
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    crossorigin
+    href="https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2"
+  />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    @font-face {
+      font-family: "Albert Sans";
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url("https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2") format("woff2");
+    }
+
+    :root {
+      --magenta: #782956;
+      --ink: #1d222b;
+      --muted: #4b4f57;
+      --panel: rgba(246, 246, 246, 0.94);
+      --arrow: #ffe100;
+      --arrow-ink: #16140a;
+      --divider: rgba(29, 34, 43, 0.11);
+      --white: #ffffff;
+      --u: 1px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    html,
+    body {
+      background-color: var(--magenta);
+    }
+
+    body {
+      color: var(--ink);
+      font-family: "Albert Sans", Arial, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    a,
+    button {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 3px;
+    }
+
+    .spec-panel a:focus-visible,
+    .spec-panel button:focus-visible {
+      outline-color: var(--ink);
+    }
+
+    svg {
+      display: block;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: var(--magenta);
+    }
+
+    html.js .hero.pending .word,
+    html.js .hero.pending .stage-canvas,
+    html.js .hero.pending .site-nav,
+    html.js .hero.pending .arrow-btn,
+    html.js .hero.pending .spec-panel {
+      opacity: 0;
+    }
+
+    .dot-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 0;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
+    }
+
+    .word {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .word-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .word-svg text {
+      font-family: "Albert Sans", Arial, sans-serif;
+      font-weight: 500;
+      fill: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .drag-surface {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .drag-surface.dragging {
+      cursor: grabbing;
+    }
+
+    .site-nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: calc(72 * var(--u));
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .hero.short .site-nav,
+    .hero.tall .site-nav {
+      height: 56px;
+    }
+
+    .site-nav a,
+    .site-nav button {
+      pointer-events: auto;
+    }
+
+    .menu-btn {
+      position: absolute;
+      left: calc(31.5 * var(--u));
+      top: calc(15.5 * var(--u));
+      width: max(30px, calc(40 * var(--u)));
+      height: max(30px, calc(40 * var(--u)));
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .menu-btn svg {
+      width: max(10px, calc(12 * var(--u)));
+      height: max(8px, calc(10 * var(--u)));
+    }
+
+    .hero.short .menu-btn { left: 14px; top: 9px; width: 32px; height: 32px; }
+    .hero.tall .menu-btn { left: 16px; top: 13px; width: 34px; height: 34px; }
+
+    .brand-logo {
+      position: absolute;
+      left: 50%;
+      top: calc(35.8 * var(--u));
+      transform: translate(-50%, -50%);
+      font-size: max(15px, calc(22.2 * var(--u)));
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: 0.032em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .brand-logo sup {
+      font-size: 0.72em;
+      line-height: 0;
+      vertical-align: 0.38em;
+      letter-spacing: 0;
+    }
+
+    .hero.short .brand-logo { top: 25px; font-size: 16px; }
+    .hero.tall .brand-logo { top: 30px; font-size: 17px; }
+
+    .contact-btn {
+      position: absolute;
+      right: calc(40 * var(--u));
+      top: calc(17 * var(--u));
+      width: max(92px, calc(127 * var(--u)));
+      height: max(28px, calc(39 * var(--u)));
+      border-radius: 99px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: max(11px, calc(12.6 * var(--u)));
+      font-weight: 540;
+      letter-spacing: 0.024em;
+      white-space: nowrap;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero.short .contact-btn { right: 14px; top: 10px; width: 98px; height: 30px; font-size: 11.5px; }
+    .hero.tall .contact-btn { right: 16px; top: 14px; width: 98px; height: 32px; font-size: 11.5px; }
+
+    .arrow-btn {
+      position: absolute;
+      z-index: 5;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--arrow);
+      color: var(--arrow-ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .arrow-btn::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+    }
+
+    .arrow-btn svg {
+      width: 40%;
+      height: 40%;
+    }
+
+    .spec-panel {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(29 * var(--u));
+      width: min(calc(100% - 48px), max(calc(1313 * var(--u)), 880px));
+      padding: calc(16 * var(--u)) calc(29 * var(--u)) calc(13.5 * var(--u)) calc(32 * var(--u));
+      border-radius: max(12px, calc(17 * var(--u)));
+      background: var(--panel);
+      z-index: 4;
+    }
+
+    .spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: max(24px, calc(30 * var(--u)));
+    }
+
+    .spec-head h2 {
+      font-size: max(13px, calc(18 * var(--u)));
+      font-weight: 435;
+      line-height: 1;
+      letter-spacing: -0.013em;
+      color: var(--ink);
+    }
+
+    .spec-btn {
+      width: max(112px, calc(146 * var(--u)));
+      height: max(24px, calc(30 * var(--u)));
+      border-radius: 99px;
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(20, 20, 30, 0.07);
+      font-size: max(11px, calc(12.5 * var(--u)));
+      font-weight: 530;
+      letter-spacing: 0.006em;
+      white-space: nowrap;
+      display: grid;
+      place-items: center;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(max-content, 1fr));
+      margin-top: calc(20 * var(--u));
+    }
+
+    .spec-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: max(15px, calc(18 * var(--u))) max-content;
+      align-items: center;
+      column-gap: calc(14 * var(--u));
+      padding: calc(2 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)) calc(28 * var(--u));
+    }
+
+    .spec-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--divider);
+    }
+
+    .spec-item:first-child {
+      padding-left: calc(3 * var(--u));
+    }
+
+    .spec-item:first-child::before {
+      display: none;
+    }
+
+    .spec-item svg {
+      width: 100%;
+      height: auto;
+      color: var(--ink);
+    }
+
+    .spec-dl {
+      line-height: 1.2;
+    }
+
+    .spec-dl dt {
+      font-size: max(11px, calc(12.9 * var(--u)));
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .spec-dl dd {
+      margin-top: calc(7.5 * var(--u));
+      font-size: max(11.5px, calc(14.5 * var(--u)));
+      font-weight: 560;
+      letter-spacing: 0.008em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .hero.short .spec-panel { bottom: 8px; width: min(calc(100% - 20px), 960px); padding: 6px 10px 7px; border-radius: 12px; }
+    .hero.short .spec-head { height: 26px; }
+    .hero.short .spec-head h2 { font-size: 13px; }
+    .hero.short .spec-list { margin-top: 4px; }
+    .hero.short .spec-item { grid-template-columns: 15px max-content; column-gap: 6px; padding: 1px 4px 1px 9px; }
+    .hero.short .spec-dl dt { font-size: 11px; }
+    .hero.short .spec-dl dd { margin-top: 1px; font-size: 11.5px; }
+
+    .hero.tall .spec-panel { bottom: max(10px, env(safe-area-inset-bottom)); width: min(calc(100% - 20px), 780px); padding: 10px 12px 11px; border-radius: 14px; }
+    .hero.tall .spec-head { height: 30px; }
+    .hero.tall .spec-head h2 { font-size: 15px; }
+    .hero.tall .spec-list { margin-top: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 7px; }
+    .hero.tall .spec-item { grid-template-columns: 16px max-content; column-gap: 8px; padding: 1px 2px 1px 12px; }
+    .hero.tall .spec-item:nth-child(2n + 1) { padding-left: 2px; }
+    .hero.tall .spec-item:nth-child(2n + 1)::before { display: none; }
+    .hero.tall .spec-dl dt { font-size: 11.5px; }
+    .hero.tall .spec-dl dd { margin-top: 2px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="hero pending" id="hero" aria-roledescription="carousel" aria-label="Zasfa Packaging plant machines">
+    <div class="dot-grid" id="dotGrid" aria-hidden="true"></div>
+
+    <h1 class="word" id="wordBox">
+      <span class="sr-only">Zasfa Packaging</span>
+      <svg class="word-svg" id="wordSvg" viewBox="0 0 1357 198.5" preserveAspectRatio="none" overflow="visible" aria-hidden="true">
+        <text x="678.5" y="182" text-anchor="middle" font-size="252">ZASFA</text>
+      </svg>
+    </h1>
+
+    <canvas class="stage-canvas" id="stageCanvas" aria-hidden="true"></canvas>
+    <div class="drag-surface" id="dragSurface" aria-hidden="true"></div>
+
+    <header class="site-nav" id="siteNav">
+      <a href="index.html" class="menu-btn" aria-label="Back to Zasfa main website" title="Main Website">
+        <svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M0 1.2h12M0 5h12M0 8.8h12" />
+        </svg>
+      </a>
+      <p class="brand-logo">Zasfa Packaging<sup>&reg;</sup></p>
+      <a href="index.html#contact" class="contact-btn">Contact Now</a>
+    </header>
+
+    <button type="button" class="arrow-btn" id="prevBtn" aria-label="Previous machine">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M15 8H1.6M7 2.4 1.4 8 7 13.6" />
+      </svg>
+    </button>
+
+    <button type="button" class="arrow-btn" id="nextBtn" aria-label="Next machine">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M1 8h13.4M9 2.4 14.6 8 9 13.6" />
+      </svg>
+    </button>
+
+    <section class="spec-panel" id="specPanel" aria-labelledby="spec-heading">
+      <div class="spec-head">
+        <h2 id="spec-heading">Plant Spec Details · <span id="slideTitle">Heidelberg Speedmaster 6-Color</span></h2>
+        <a href="catalog.html" class="spec-btn">View Full Catalog</a>
+      </div>
+      <ul class="spec-list">
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <rect x="3" y="4" width="14" height="14" rx="2" />
+            <path d="M7 11h6M10 8v6" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>Daily Output</dt>
+            <dd>250,000+ Boxes</dd>
+          </dl>
+        </li>
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <circle cx="10" cy="11" r="7" />
+            <path d="M10 11V6M10 11l3.5 2" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>Offset Press</dt>
+            <dd>Heidelberg 6-Color</dd>
+          </dl>
+        </li>
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <path d="M7.2 2h7.3l-2.4 6.6h5.2L6.8 20.4l2.1-7.8H3.3z" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>Die-Cut Tolerance</dt>
+            <dd>±0.2 mm</dd>
+          </dl>
+        </li>
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <circle cx="10" cy="11" r="6.5" />
+            <path d="M10 7v4l2.5 1.5" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>CAD Sample</dt>
+            <dd>48 Hours NCR</dd>
+          </dl>
+        </li>
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <path d="M3 7l7-4 7 4v8l-7 4-7-4V7z" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>Board Range</dt>
+            <dd>280–1600 GSM</dd>
+          </dl>
+        </li>
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <path d="M10 3l6 3v5c0 4-2.5 7-6 8-3.5-1-6-4-6-8V6l6-3z" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>Quality Standard</dt>
+            <dd>ISO 9001:2015</dd>
+          </dl>
+        </li>
+      </ul>
+    </section>
+
+    <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const SLIDES = [
+        { name: 'Heidelberg Speedmaster 6-Color', rgb: [120, 41, 86], src: 'assets/images/zasfa-heidelberg.jpg' },
+        { name: 'VIG.GRAPHICS Flute Laminator', rgb: [3, 56, 120], src: 'assets/images/zasfa-vig.jpg' },
+        { name: 'DEKENG.GRAPHICS UV & Coating', rgb: [89, 52, 41], src: 'assets/images/zasfa-uv-line.jpg' },
+        { name: 'Sector 31 Solar Plant & Fleet', rgb: [91, 68, 167], src: 'assets/images/zasfa-plant-aerial.jpg' },
+      ];
+
+      const GRAD_STOPS = [
+        { row: 0, amt: -0.34 }, { row: 70, amt: -0.26 }, { row: 120, amt: -0.20 },
+        { row: 200, amt: -0.08 }, { row: 248, amt: 0 }, { row: 300, amt: 0.08 },
+        { row: 380, amt: 0.21 }, { row: 450, amt: 0.36 }, { row: 530, amt: 0.53 },
+        { row: 610, amt: 0.66 }, { row: 700, amt: 0.755 }, { row: 810, amt: 0.82 },
+      ];
+
+      const SIDE_SCALE = 0.60;
+      const MOVE_MS = 1400;
+      const REST_MS = 2400;
+
+      const hero = document.getElementById('hero');
+      const dotGrid = document.getElementById('dotGrid');
+      const wordBox = document.getElementById('wordBox');
+      const canvas = document.getElementById('stageCanvas');
+      const dragSurface = document.getElementById('dragSurface');
+      const siteNav = document.getElementById('siteNav');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const specPanel = document.getElementById('specPanel');
+      const slideTitle = document.getElementById('slideTitle');
+      const liveStatus = document.getElementById('liveStatus');
+
+      const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = reducedMotionMQ.matches;
+
+      let W = 1440;
+      let H = 810;
+      let dpr = 1;
+
+      const geom = {
+        wordLeft: 22.5, wordTop: 159, wordW: 1357, wordH: 198.5,
+        cardCx: 720, cardCy: 430, cardW: 660, cardH: 396, groundY: 628, step: 776,
+      };
+
+      let pos = 0;
+      let anim = null;
+      let queuedDir = 0;
+      let autoplayTimer = null;
+      let revealed = false;
+      let loadedImgs = [];
+      let rafId = null;
+      let drag = null;
+
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+      function mod4(i) { return ((i % 4) + 4) % 4; }
+
+      function sampleBezierX(t) { const u = 1 - t; return 3 * u * u * t * 0.51 + t * t * t; }
+      function sampleBezierY(t) { const u = 1 - t; return 3 * u * t * t * 0.98 + t * t * t; }
+
+      function ease(x) {
+        if (x <= 0) return 0;
+        if (x >= 1) return 1;
+        let lo = 0, hi = 1;
+        for (let i = 0; i < 24; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (sampleBezierX(mid) < x) lo = mid; else hi = mid;
+        }
+        return sampleBezierY(0.5 * (lo + hi));
+      }
+
+      function inverseEase(y) {
+        if (y <= 0) return 0;
+        if (y >= 1) return 1;
+        let lo = 0, hi = 1;
+        for (let i = 0; i < 24; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (sampleBezierY(mid) < y) lo = mid; else hi = mid;
+        }
+        return sampleBezierX(0.5 * (lo + hi));
+      }
+
+      function computeLayout() {
+        W = hero.clientWidth || window.innerWidth;
+        H = hero.clientHeight || window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const ratio = W / Math.max(1, H);
+        const tier = ratio < 1.2 ? 'tall' : H <= 500 || W < 900 ? 'short' : 'wide';
+        hero.classList.remove('wide', 'short', 'tall');
+        hero.classList.add(tier);
+
+        const u = tier === 'wide' ? Math.min(W / 1440, H / 810) : 1;
+        hero.style.setProperty('--u', `${u}px`);
+        const panelTop = specPanel.getBoundingClientRect().top;
+
+        if (tier === 'wide' || tier === 'short') {
+          const uw = tier === 'wide' ? Math.min(W / 1440, H / 810) : Math.min(W / 1440, (panelTop - 56) / 478);
+          const ox = W / 2 - 720 * uw;
+          let oy = tier === 'wide' ? (H - 810 * uw) * 0.5 : 46 + (panelTop - 46 - 478 * uw) / 2 - 150 * uw;
+          const room = panelTop - 8 - (oy + 628 * uw);
+          if (tier === 'wide' && room < 0) oy += room;
+
+          geom.wordLeft = ox + 22.5 * uw;
+          geom.wordTop = oy + 150 * uw;
+          geom.wordW = 1357 * uw;
+          geom.wordH = 198.5 * uw;
+
+          geom.cardW = 660 * uw;
+          geom.cardH = 380 * uw;
+          geom.cardCx = ox + 720 * uw;
+          geom.cardCy = oy + 435 * uw;
+          geom.groundY = geom.cardCy + geom.cardH / 2;
+          geom.step = 776 * uw;
+
+          const arrowD = Math.max(28, 36 * uw);
+          const ay = geom.cardCy;
+          prevBtn.style.left = `${ox + 229 * uw}px`; prevBtn.style.top = `${ay}px`;
+          prevBtn.style.width = `${arrowD}px`; prevBtn.style.height = `${arrowD}px`;
+          nextBtn.style.left = `${ox + 1211 * uw}px`; nextBtn.style.top = `${ay}px`;
+          nextBtn.style.width = `${arrowD}px`; nextBtn.style.height = `${arrowD}px`;
+        } else {
+          const navBottom = 58;
+          const band = panelTop - navBottom;
+          const wordK = (W - 14) / 1357;
+          const cardW = 0.88 * W;
+          const cardH = cardW * 0.62;
+          const arrowD = H >= 720 ? 44 : 38;
+          const gap = 12 + arrowD;
+          const k = Math.min(1, (band - 20 - gap) / (80 * wordK + cardH));
+          const top = navBottom + (band - (80 * wordK + cardH) * k - gap) / 2;
+
+          geom.wordW = 1357 * wordK * k;
+          geom.wordLeft = (W - geom.wordW) / 2;
+          geom.wordTop = top;
+          geom.wordH = 198.5 * wordK * k;
+
+          geom.cardW = cardW * k;
+          geom.cardH = cardH * k;
+          geom.cardCx = W / 2;
+          geom.cardCy = top + 72 * wordK * k + geom.cardH / 2;
+          geom.groundY = geom.cardCy + geom.cardH / 2;
+          geom.step = W / 2 + (geom.cardW * SIDE_SCALE) / 2;
+
+          const ay = geom.groundY + 12 + arrowD / 2;
+          prevBtn.style.left = `${W / 2 - 0.85 * arrowD}px`; prevBtn.style.top = `${ay}px`;
+          prevBtn.style.width = `${arrowD}px`; prevBtn.style.height = `${arrowD}px`;
+          nextBtn.style.left = `${W / 2 + 0.85 * arrowD}px`; nextBtn.style.top = `${ay}px`;
+          nextBtn.style.width = `${arrowD}px`; nextBtn.style.height = `${arrowD}px`;
+        }
+
+        wordBox.style.left = `${geom.wordLeft}px`;
+        wordBox.style.top = `${geom.wordTop}px`;
+        wordBox.style.width = `${geom.wordW}px`;
+        wordBox.style.height = `${geom.wordH}px`;
+
+        const s = geom.cardW / 660;
+        const tileW = Math.max(22, 45.4 * s);
+        const tileH = Math.max(20, 41 * s);
+        const posX = (((W / 2 - tileW / 2) % tileW) + tileW) % tileW;
+        dotGrid.style.height = `${geom.wordTop + 0.75 * geom.wordH}px`;
+        dotGrid.style.backgroundImage = 'radial-gradient(circle, rgba(255,255,255,.29) 0, rgba(255,255,255,.29) 1.15px, transparent 1.75px)';
+        dotGrid.style.backgroundSize = `${tileW}px ${tileH}px`;
+        dotGrid.style.backgroundPosition = `${posX}px ${31 * s - tileH / 2}px`;
+
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+
+      function mapRowToScreen(row) {
+        if (row <= 159) return clamp((row / 159) * geom.wordTop, 0, H);
+        if (row <= 628) return clamp(geom.wordTop + ((row - 159) / (628 - 159)) * (geom.groundY - geom.wordTop), 0, H);
+        return clamp(geom.groundY + ((row - 628) / (810 - 628)) * (H - geom.groundY), 0, H);
+      }
+
+      function renderBackground() {
+        const base = Math.floor(pos);
+        const frac = pos - base;
+        const c0 = SLIDES[mod4(base)].rgb;
+        const c1 = SLIDES[mod4(base + 1)].rgb;
+        const r = c0[0] + (c1[0] - c0[0]) * frac;
+        const g = c0[1] + (c1[1] - c0[1]) * frac;
+        const b = c0[2] + (c1[2] - c0[2]) * frac;
+
+        const stops = GRAD_STOPS.map((st) => {
+          const t = st.amt;
+          const sr = t < 0 ? Math.round(r * (1 + t)) : Math.round(r + (255 - r) * t);
+          const sg = t < 0 ? Math.round(g * (1 + t)) : Math.round(g + (255 - g) * t);
+          const sb = t < 0 ? Math.round(b * (1 + t)) : Math.round(b + (255 - b) * t);
+          return `rgb(${sr},${sg},${sb}) ${mapRowToScreen(st.row).toFixed(2)}px`;
+        });
+
+        hero.style.backgroundImage = `linear-gradient(to bottom, ${stops.join(', ')})`;
+        document.documentElement.style.backgroundColor = `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
+      }
+
+      function drawRoundedImage(ctx, img, x, y, w, h, radius, blurPx, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (blurPx > 0.2) ctx.filter = `blur(${blurPx.toFixed(1)}px)`;
+
+        // Ground shadow
+        ctx.save();
+        ctx.translate(x + w / 2, y + h + 10);
+        ctx.scale(w * 0.48, 16);
+        const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        sg.addColorStop(0, 'rgba(10, 7, 10, 0.36)');
+        sg.addColorStop(1, 'rgba(10, 7, 10, 0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Rounded photo frame
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, radius);
+        ctx.clip();
+
+        const imgAspect = img.naturalWidth / Math.max(1, img.naturalHeight);
+        const boxAspect = w / Math.max(1, h);
+        let dw = w, dh = h, dx = x, dy = y;
+        if (imgAspect > boxAspect) {
+          dw = h * imgAspect;
+          dx = x - (dw - w) / 2;
+        } else {
+          dh = w / imgAspect;
+          dy = y - (dh - h) / 2;
+        }
+        ctx.drawImage(img, dx, dy, dw, dh);
+
+        // Crisp subtle border
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderFrame() {
+        renderBackground();
+        const ctx = canvas.getContext('2d');
+        if (!ctx || !loadedImgs.length) return;
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.scale(dpr, dpr);
+
+        const center = Math.round(pos);
+        const items = [];
+        for (let i = center - 2; i <= center + 2; i++) {
+          const o = i - pos;
+          const absO = Math.abs(o);
+          const t = Math.min(1, absO);
+          const s = 1 + (SIDE_SCALE - 1) * t;
+          const cx = geom.cardCx + o * geom.step;
+          const cy = geom.cardCy - 36 * t;
+          const w = geom.cardW * s;
+          const h = geom.cardH * s;
+          const left = cx - w / 2;
+          const top = cy - h / 2;
+          if (left + w < -40 || left > W + 40) continue;
+          items.push({
+            slideIndex: mod4(i),
+            dist: absO,
+            left, top, w, h,
+            radius: 16 * s,
+            blur: 4.5 * t,
+            alpha: 1 - 0.16 * t,
+          });
+        }
+
+        items.sort((a, b) => b.dist - a.dist);
+        for (const it of items) {
+          const img = loadedImgs[it.slideIndex];
+          if (img) drawRoundedImage(ctx, img, it.left, it.top, it.w, it.h, it.radius, it.blur, it.alpha);
+        }
+      }
+
+      function clearAutoplay() {
+        if (autoplayTimer) { clearTimeout(autoplayTimer); autoplayTimer = null; }
+      }
+
+      function scheduleAutoplay(delayMs = REST_MS) {
+        clearAutoplay();
+        if (reducedMotion || !revealed || drag || document.hidden || anim) return;
+        autoplayTimer = setTimeout(() => {
+          autoplayTimer = null;
+          if (!anim && !drag && !document.hidden && !reducedMotion) startMove(Math.round(pos) + 1, false);
+        }, delayMs);
+      }
+
+      function updateSlideLabel(idx) {
+        const name = SLIDES[mod4(idx)].name;
+        slideTitle.textContent = name;
+        liveStatus.textContent = name;
+      }
+
+      function startMove(target, announce, startOffsetMs = 0) {
+        clearAutoplay();
+        updateSlideLabel(target);
+        if (reducedMotion) {
+          pos = target; anim = null; queuedDir = 0; renderFrame(); return;
+        }
+        const from = startOffsetMs > 0 ? target - Math.sign(target - pos || 1) : pos;
+        anim = { from, to: target, start: performance.now() - startOffsetMs, duration: MOVE_MS };
+        if (!rafId) rafId = requestAnimationFrame(stepLoop);
+      }
+
+      function stepLoop(now) {
+        rafId = null;
+        if (anim) {
+          const x = clamp((now - anim.start) / anim.duration, 0, 1);
+          pos = anim.from + (anim.to - anim.from) * ease(x);
+          renderFrame();
+          if (x >= 1) {
+            const landed = anim.to;
+            pos = landed; anim = null; renderFrame();
+            if (queuedDir !== 0) {
+              const dir = queuedDir; queuedDir = 0; startMove(landed + dir, true); return;
+            }
+            scheduleAutoplay(REST_MS);
+          } else {
+            rafId = requestAnimationFrame(stepLoop);
+          }
+        }
+      }
+
+      function handleArrow(dir) {
+        if (drag) return;
+        clearAutoplay();
+        if (anim) queuedDir = dir;
+        else startMove(Math.round(pos) + dir, true);
+      }
+
+      prevBtn.addEventListener('click', () => handleArrow(-1));
+      nextBtn.addEventListener('click', () => handleArrow(1));
+
+      dragSurface.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        anim = null;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        queuedDir = 0; clearAutoplay();
+        drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startPos: pos, active: false, trail: [{ x: e.clientX, t: performance.now() }] };
+        try { dragSurface.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      dragSurface.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.startX;
+        const dy = e.clientY - drag.startY;
+        if (!drag.active) {
+          if (Math.hypot(dx, dy) < 5) return;
+          if (Math.abs(dx) <= Math.abs(dy)) { drag = null; scheduleAutoplay(REST_MS); return; }
+          drag.active = true;
+          dragSurface.classList.add('dragging');
+        }
+        pos = drag.startPos - dx / Math.max(1, geom.step);
+        drag.trail.push({ x: e.clientX, t: performance.now() });
+        const cutoff = performance.now() - 90;
+        while (drag.trail.length > 1 && drag.trail[0].t < cutoff) drag.trail.shift();
+        renderFrame();
+      });
+
+      function finishDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const d = drag; drag = null; dragSurface.classList.remove('dragging');
+        if (!d.active) { scheduleAutoplay(REST_MS); return; }
+        const last = d.trail[d.trail.length - 1];
+        const first = d.trail[0];
+        const dt = last.t - first.t;
+        const speed = dt > 0 ? (last.x - first.x) / dt : 0;
+        let target = Math.round(pos);
+        if (Math.abs(speed) > 0.45) target = speed < 0 ? Math.ceil(pos) : Math.floor(pos);
+        const remaining = clamp(Math.abs(target - pos), 0, 1);
+        startMove(target, true, inverseEase(1 - remaining) * MOVE_MS);
+      }
+
+      dragSurface.addEventListener('pointerup', finishDrag);
+      dragSurface.addEventListener('pointercancel', finishDrag);
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => { computeLayout(); renderFrame(); }).observe(hero);
+      } else {
+        window.addEventListener('resize', () => { computeLayout(); renderFrame(); });
+      }
+
+      function revealHero() {
+        if (revealed) return;
+        revealed = true;
+        hero.classList.remove('pending');
+        if (!reducedMotion && typeof hero.animate === 'function') {
+          [
+            { el: wordBox, delay: 0 },
+            { el: canvas, delay: 60 },
+            { el: siteNav, delay: 120 },
+            { el: prevBtn, delay: 150 },
+            { el: nextBtn, delay: 150 },
+            { el: specPanel, delay: 150 },
+          ].forEach((item) => {
+            item.el.animate([{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }], {
+              duration: 850, delay: item.delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards',
+            });
+          });
+        }
+        scheduleAutoplay(3000);
+      }
+
+      computeLayout();
+      renderFrame();
+
+      Promise.all(
+        SLIDES.map((s) => new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = s.src;
+        }))
+      ).then((imgs) => {
+        loadedImgs = imgs;
+        renderFrame();
+        requestAnimationFrame(revealHero);
+      });
+    })();
+  </script>
+</body>
+</html>

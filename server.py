@@ -301,6 +301,7 @@ class DualStackHTTPServer(ThreadingHTTPServer):
     """HTTP server accepting both IPv4 and IPv6 connections on localhost/0.0.0.0."""
 
     address_family = socket.AF_INET6
+    allow_reuse_address = True
 
     def server_bind(self) -> None:
         self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
@@ -350,6 +351,15 @@ class ZasfaRequestHandler(BaseHTTPRequestHandler):
             if auth.lower().startswith("bearer "):
                 provided = auth[7:].strip()
         return bool(provided) and hmac.compare_digest(provided, expected)
+
+    def do_HEAD(self) -> None:
+        parsed = urlparse(self.path)
+        if parsed.path.startswith("/api/"):
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            return
+        self._serve_static(parsed.path, head_only=True)
 
     def do_OPTIONS(self) -> None:
         self.send_response(HTTPStatus.NO_CONTENT)
@@ -623,7 +633,7 @@ class ZasfaRequestHandler(BaseHTTPRequestHandler):
                 return
         self._send_json(HTTPStatus.OK, {"ok": True, "deleted": ref_id})
 
-    def _serve_static(self, req_path: str) -> None:
+    def _serve_static(self, req_path: str, head_only: bool = False) -> None:
         rel = "index.html" if req_path in ("", "/") else req_path.lstrip("/")
         # Prevent access to internal Python/DB/test files
         blocked_prefixes = ("data/", "tests/", "server.py", ".git", ".gitignore")
@@ -649,7 +659,8 @@ class ZasfaRequestHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(content)))
         self.send_header("Cache-Control", "no-cache" if target.suffix in (".html", ".css", ".js") else "public, max-age=3600")
         self.end_headers()
-        self.wfile.write(content)
+        if not head_only:
+            self.wfile.write(content)
 
 
 def run_server(port: int | None = None) -> None:

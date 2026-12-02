@@ -882,29 +882,100 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 8. QUOTE FORM SUBMISSION & MODAL
+  // 8. QUOTE FORM SUBMISSION (API PERSISTENCE) & LIVE STATUS TRACKER
   // =========================================================================
   const quoteForm = document.getElementById('quoteForm');
   const quoteModal = document.getElementById('quoteModal');
   const modalSummary = document.getElementById('modalSummary');
   const closeModalBtn = document.getElementById('closeModalBtn');
+  const quoteSubmitBtn = document.getElementById('quoteSubmitBtn');
+  const quoteFormStatus = document.getElementById('quoteFormStatus');
+  const trackRefInput = document.getElementById('trackRefInput');
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[c]));
+  }
 
   if (quoteForm && quoteModal) {
-    quoteForm.addEventListener('submit', (e) => {
+    quoteForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (quoteFormStatus) quoteFormStatus.textContent = '';
+
       const name = document.getElementById('cName').value.trim();
       const company = document.getElementById('cCompany').value.trim();
       const phone = document.getElementById('cPhone').value.trim();
       const email = document.getElementById('cEmail').value.trim();
       const spec = document.getElementById('cSpec').value.trim() || 'General Packaging Inquiry';
 
-      const refId = 'ZF-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      const payload = {
+        name,
+        company,
+        phone,
+        email,
+        spec,
+        category: estCategory ? estCategory.value : '',
+        dimensions: dimL && dimW && dimH ? `${dimL.value} × ${dimW.value} × ${dimH.value} mm` : '',
+        boardStock: estStock ? estStock.options[estStock.selectedIndex].text : '',
+        printFinish: estPrint && estFinish
+          ? `${estPrint.options[estPrint.selectedIndex].text} | ${estFinish.options[estFinish.selectedIndex].text}`
+          : '',
+        quantity: estQty ? Number(estQty.value) : 0,
+        estimatedRate: unitRateOutput ? unitRateOutput.textContent.trim() : '',
+      };
+
+      const origBtnText = quoteSubmitBtn ? quoteSubmitBtn.textContent : '';
+      if (quoteSubmitBtn) {
+        quoteSubmitBtn.disabled = true;
+        quoteSubmitBtn.textContent = 'Saving to Faridabad Estimation Desk...';
+      }
+
+      let refId = 'ZF-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      let persisted = false;
+
+      try {
+        const res = await fetch('/api/quotes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (res.status === 400 && data.error) {
+            if (quoteFormStatus) quoteFormStatus.textContent = data.error;
+            if (quoteSubmitBtn) {
+              quoteSubmitBtn.disabled = false;
+              quoteSubmitBtn.textContent = origBtnText;
+            }
+            return;
+          }
+          throw new Error(data.error || 'Server unavailable');
+        }
+        if (data.quote && data.quote.ref_id) {
+          refId = data.quote.ref_id;
+          persisted = true;
+        }
+      } catch (_) {
+        persisted = false;
+      } finally {
+        if (quoteSubmitBtn) {
+          quoteSubmitBtn.disabled = false;
+          quoteSubmitBtn.textContent = origBtnText;
+        }
+      }
+
+      if (trackRefInput) trackRefInput.value = refId;
 
       modalSummary.innerHTML = `
-        <div><strong>Reference ID:</strong> ${refId}</div>
-        <div><strong>Contact:</strong> ${name} (${company})</div>
-        <div><strong>Channel:</strong> ${phone} · ${email}</div>
-        <div style="margin-top:0.35rem; white-space:pre-line;"><strong>Spec Summary:</strong>\n${spec}</div>
+        <div><strong>Reference ID:</strong> ${escapeHtml(refId)} ${persisted ? '<span style="color:#2d6a4f;">(Saved in Database ✓)</span>' : '(Offline Preview)'}</div>
+        <div><strong>Contact:</strong> ${escapeHtml(name)} (${escapeHtml(company)})</div>
+        <div><strong>Channel:</strong> ${escapeHtml(phone)} · ${escapeHtml(email)}</div>
+        <div style="margin-top:0.35rem; white-space:pre-line;"><strong>Spec Summary:</strong>\n${escapeHtml(spec)}</div>
       `;
 
       quoteModal.classList.add('open');
@@ -918,6 +989,34 @@ document.addEventListener('DOMContentLoaded', () => {
     quoteModal.addEventListener('click', (e) => {
       if (e.target === quoteModal) {
         quoteModal.classList.remove('open');
+      }
+    });
+  }
+
+  const quoteTrackForm = document.getElementById('quoteTrackForm');
+  const trackResult = document.getElementById('trackResult');
+  if (quoteTrackForm && trackResult && trackRefInput) {
+    quoteTrackForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ref = trackRefInput.value.trim().toUpperCase();
+      if (!ref) return;
+      trackResult.textContent = 'Checking Faridabad desk records...';
+      try {
+        const res = await fetch('/api/quotes/track?ref=' + encodeURIComponent(ref));
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          trackResult.textContent = data.error || 'Quote reference not found.';
+          return;
+        }
+        const q = data.quote;
+        trackResult.innerHTML = `
+          <span class="tracker-badge">${escapeHtml(q.status)}</span>
+          <strong>${escapeHtml(q.company)}</strong> ·
+          ${escapeHtml(q.dimensions || 'Custom Spec')}
+          (${q.quantity ? Number(q.quantity).toLocaleString('en-IN') + ' units' : 'Standard'})
+        `;
+      } catch (_) {
+        trackResult.textContent = 'Tracking requires running the Python backend server.';
       }
     });
   }

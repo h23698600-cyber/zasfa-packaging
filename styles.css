@@ -1520,6 +1520,58 @@ input[type='range']#estQty::-moz-range-thumb {
   color: var(--ink-secondary);
 }
 
+.form-status-msg {
+  font-size: 0.84rem;
+  color: #b42318;
+  margin-top: 0.45rem;
+  min-height: 1.1em;
+}
+
+.quote-tracker-box {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.tracker-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 0.55rem;
+}
+
+.tracker-row {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.tracker-row .form-control {
+  flex: 1;
+  min-width: 0;
+  padding: 0.52rem 0.75rem;
+  font-size: 0.86rem;
+}
+
+.tracker-result {
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.tracker-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 3px;
+  background: rgba(184, 93, 59, 0.14);
+  color: var(--accent-copper);
+  margin-right: 0.4rem;
+}
+
 .ncr-corridor-box strong {
   display: block;
   color: var(--ink-primary);

@@ -111,7 +111,7 @@
     .catalog-filters {
       gap: 0.6rem;
     }
-    .filter-pill {
+    .filter-tab {
       background: rgba(255, 255, 255, 0.9);
       color: var(--ink);
       border: 1px solid rgba(255, 255, 255, 0.4);
@@ -120,11 +120,11 @@
       backdrop-filter: blur(8px);
       transition: transform 0.2s ease, background-color 0.2s ease;
     }
-    .filter-pill:hover {
+    .filter-tab:hover {
       background: #ffffff;
       transform: translateY(-1px);
     }
-    .filter-pill.is-active {
+    .filter-tab.active {
       background: var(--arrow-yellow);
       color: var(--arrow-ink);
       border-color: var(--arrow-yellow);
@@ -598,12 +598,12 @@
 
       const roomColors = {
         all: '#782956',
-        mono: '#033878',
+        cartons: '#033878',
         corrugated: '#593429',
         rigid: '#5b44a7',
         window: '#782956',
       };
-      document.querySelectorAll('.filter-pill').forEach((pill) => {
+      document.querySelectorAll('.filter-tab').forEach((pill) => {
         pill.addEventListener('click', () => {
           const cat = pill.getAttribute('data-filter') || 'all';
           document.documentElement.style.setProperty('--room-color', roomColors[cat] || '#782956');

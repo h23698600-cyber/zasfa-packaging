@@ -816,8 +816,8 @@
   </footer>
 
   <!-- Confirmation Modal -->
-  <div class="modal-backdrop" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
+  <div class="modal-backdrop" id="quoteModal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box" data-lenis-prevent>
       <span class="eyebrow">Request Logged</span>
       <h3 id="modalTitle">Your specification has been received.</h3>
       <p style="font-size:0.9rem; color:var(--ink-secondary);">
@@ -828,6 +828,7 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -12,6 +12,49 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.classList.add('motion-ready');
   }
 
+  // =========================================================================
+  // 0. LENIS SMOOTH SCROLL (https://github.com/darkroomengineering/lenis)
+  // =========================================================================
+  let lenis = null;
+  if (!reducedMotion && typeof window.Lenis === 'function') {
+    lenis = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4,
+    });
+
+    function lenisRaf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(lenisRaf);
+    }
+    requestAnimationFrame(lenisRaf);
+  }
+
+  function scrollToSection(targetOrSelector) {
+    const el = typeof targetOrSelector === 'string'
+      ? document.querySelector(targetOrSelector)
+      : targetOrSelector;
+    if (!el) return;
+    if (lenis) {
+      lenis.scrollTo(el, { offset: -78, duration: 1.15 });
+    } else {
+      el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  }
+
+  // Smooth anchor navigation via Lenis
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      scrollToSection(target);
+    });
+  });
+
   // Set current year in footer
   const yearSpan = document.getElementById('yearSpan');
   if (yearSpan) {
@@ -841,7 +884,7 @@ document.addEventListener('DOMContentLoaded', () => {
         estCategory.value = type;
         estCategory.dispatchEvent(new Event('change'));
       }
-      document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+      scrollToSection('#estimator');
     });
   });
 
@@ -865,8 +908,8 @@ document.addEventListener('DOMContentLoaded', () => {
         `Quantity: ${qty} units\n` +
         `Indicative Estimate: ${unitRateOutput.textContent.trim()}`;
 
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      cSpec.focus();
+      scrollToSection('#contact');
+      setTimeout(() => cSpec.focus({ preventScroll: true }), 420);
     });
   }
 
@@ -979,16 +1022,19 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
 
       quoteModal.classList.add('open');
+      if (lenis) lenis.stop();
       quoteForm.reset();
     });
 
     closeModalBtn.addEventListener('click', () => {
       quoteModal.classList.remove('open');
+      if (lenis) lenis.start();
     });
 
     quoteModal.addEventListener('click', (e) => {
       if (e.target === quoteModal) {
         quoteModal.classList.remove('open');
+        if (lenis) lenis.start();
       }
     });
   }

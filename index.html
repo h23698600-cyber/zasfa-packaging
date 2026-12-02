@@ -1,838 +1,940 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zasfa Packaging, Faridabad — Precision Offset Printing &amp; Structural Packaging</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zasfa Packaging® | Faridabad Plant Showcase</title>
   <meta
     name="description"
-    content="Zasfa Packaging in Sector 31, Faridabad, Haryana. Turnkey manufacturer of custom mono cartons, 3/5/7-ply corrugated boxes, E-flute mailers, and luxury rigid packaging across Delhi NCR."
+    content="Zasfa Packaging, Sector 31, Faridabad: Heidelberg Speedmaster offset printing, VIG.GRAPHICS corrugation, UV lamination, and solar-powered manufacturing."
   />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" href="data:," />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet"
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    crossorigin
+    href="https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    @font-face {
+      font-family: "Albert Sans";
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url("https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2") format("woff2");
+    }
+
+    :root {
+      --magenta: #782956;
+      --ink: #1d222b;
+      --muted: #4b4f57;
+      --panel: rgba(246, 246, 246, 0.94);
+      --arrow: #ffe100;
+      --arrow-ink: #16140a;
+      --divider: rgba(29, 34, 43, 0.11);
+      --white: #ffffff;
+      --u: 1px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    html,
+    body {
+      background-color: var(--magenta);
+    }
+
+    body {
+      color: var(--ink);
+      font-family: "Albert Sans", Arial, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    a,
+    button {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 3px;
+    }
+
+    .spec-panel a:focus-visible,
+    .spec-panel button:focus-visible {
+      outline-color: var(--ink);
+    }
+
+    svg {
+      display: block;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: var(--magenta);
+    }
+
+    html.js .hero.pending .word,
+    html.js .hero.pending .stage-canvas,
+    html.js .hero.pending .site-nav,
+    html.js .hero.pending .arrow-btn,
+    html.js .hero.pending .spec-panel {
+      opacity: 0;
+    }
+
+    .dot-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 0;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
+    }
+
+    .word {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .word-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .word-svg text {
+      font-family: "Albert Sans", Arial, sans-serif;
+      font-weight: 500;
+      fill: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .drag-surface {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .drag-surface.dragging {
+      cursor: grabbing;
+    }
+
+    .site-nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: calc(72 * var(--u));
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .hero.short .site-nav,
+    .hero.tall .site-nav {
+      height: 56px;
+    }
+
+    .site-nav a,
+    .site-nav button {
+      pointer-events: auto;
+    }
+
+    .menu-btn {
+      position: absolute;
+      left: calc(31.5 * var(--u));
+      top: calc(15.5 * var(--u));
+      width: max(30px, calc(40 * var(--u)));
+      height: max(30px, calc(40 * var(--u)));
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .menu-btn svg {
+      width: max(10px, calc(12 * var(--u)));
+      height: max(8px, calc(10 * var(--u)));
+    }
+
+    .hero.short .menu-btn { left: 14px; top: 9px; width: 32px; height: 32px; }
+    .hero.tall .menu-btn { left: 16px; top: 13px; width: 34px; height: 34px; }
+
+    .brand-logo {
+      position: absolute;
+      left: 50%;
+      top: calc(35.8 * var(--u));
+      transform: translate(-50%, -50%);
+      font-size: max(15px, calc(22.2 * var(--u)));
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: 0.032em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .brand-logo sup {
+      font-size: 0.72em;
+      line-height: 0;
+      vertical-align: 0.38em;
+      letter-spacing: 0;
+    }
+
+    .hero.short .brand-logo { top: 25px; font-size: 16px; }
+    .hero.tall .brand-logo { top: 30px; font-size: 17px; }
+
+    .contact-btn {
+      position: absolute;
+      right: calc(40 * var(--u));
+      top: calc(17 * var(--u));
+      width: max(92px, calc(127 * var(--u)));
+      height: max(28px, calc(39 * var(--u)));
+      border-radius: 99px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: max(11px, calc(12.6 * var(--u)));
+      font-weight: 540;
+      letter-spacing: 0.024em;
+      white-space: nowrap;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero.short .contact-btn { right: 14px; top: 10px; width: 98px; height: 30px; font-size: 11.5px; }
+    .hero.tall .contact-btn { right: 16px; top: 14px; width: 98px; height: 32px; font-size: 11.5px; }
+
+    .arrow-btn {
+      position: absolute;
+      z-index: 5;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--arrow);
+      color: var(--arrow-ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .arrow-btn::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+    }
+
+    .arrow-btn svg {
+      width: 40%;
+      height: 40%;
+    }
+
+    .spec-panel {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(29 * var(--u));
+      width: min(calc(100% - 48px), max(calc(1313 * var(--u)), 880px));
+      padding: calc(16 * var(--u)) calc(29 * var(--u)) calc(13.5 * var(--u)) calc(32 * var(--u));
+      border-radius: max(12px, calc(17 * var(--u)));
+      background: var(--panel);
+      z-index: 4;
+    }
+
+    .spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: max(24px, calc(30 * var(--u)));
+    }
+
+    .spec-head h2 {
+      font-size: max(13px, calc(18 * var(--u)));
+      font-weight: 435;
+      line-height: 1;
+      letter-spacing: -0.013em;
+      color: var(--ink);
+    }
+
+    .spec-btn {
+      width: max(112px, calc(146 * var(--u)));
+      height: max(24px, calc(30 * var(--u)));
+      border-radius: 99px;
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(20, 20, 30, 0.07);
+      font-size: max(11px, calc(12.5 * var(--u)));
+      font-weight: 530;
+      letter-spacing: 0.006em;
+      white-space: nowrap;
+      display: grid;
+      place-items: center;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(max-content, 1fr));
+      margin-top: calc(20 * var(--u));
+    }
+
+    .spec-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: max(15px, calc(18 * var(--u))) max-content;
+      align-items: center;
+      column-gap: calc(14 * var(--u));
+      padding: calc(2 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)) calc(28 * var(--u));
+    }
+
+    .spec-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--divider);
+    }
+
+    .spec-item:first-child {
+      padding-left: calc(3 * var(--u));
+    }
+
+    .spec-item:first-child::before {
+      display: none;
+    }
+
+    .spec-item svg {
+      width: 100%;
+      height: auto;
+      color: var(--ink);
+    }
+
+    .spec-dl {
+      line-height: 1.2;
+    }
+
+    .spec-dl dt {
+      font-size: max(11px, calc(12.9 * var(--u)));
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .spec-dl dd {
+      margin-top: calc(7.5 * var(--u));
+      font-size: max(11.5px, calc(14.5 * var(--u)));
+      font-weight: 560;
+      letter-spacing: 0.008em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .hero.short .spec-panel { bottom: 8px; width: min(calc(100% - 20px), 960px); padding: 6px 10px 7px; border-radius: 12px; }
+    .hero.short .spec-head { height: 26px; }
+    .hero.short .spec-head h2 { font-size: 13px; }
+    .hero.short .spec-list { margin-top: 4px; }
+    .hero.short .spec-item { grid-template-columns: 15px max-content; column-gap: 6px; padding: 1px 4px 1px 9px; }
+    .hero.short .spec-dl dt { font-size: 11px; }
+    .hero.short .spec-dl dd { margin-top: 1px; font-size: 11.5px; }
+
+    .hero.tall .spec-panel { bottom: max(10px, env(safe-area-inset-bottom)); width: min(calc(100% - 20px), 780px); padding: 10px 12px 11px; border-radius: 14px; }
+    .hero.tall .spec-head { height: 30px; }
+    .hero.tall .spec-head h2 { font-size: 15px; }
+    .hero.tall .spec-list { margin-top: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 7px; }
+    .hero.tall .spec-item { grid-template-columns: 16px max-content; column-gap: 8px; padding: 1px 2px 1px 12px; }
+    .hero.tall .spec-item:nth-child(2n + 1) { padding-left: 2px; }
+    .hero.tall .spec-item:nth-child(2n + 1)::before { display: none; }
+    .hero.tall .spec-dl dt { font-size: 11.5px; }
+    .hero.tall .spec-dl dd { margin-top: 2px; font-size: 13px; }
+  </style>
 </head>
 <body>
-  <!-- Top Specification Strip -->
-  <div class="top-spec-bar">
-    <div class="container top-spec-inner">
-      <div class="spec-dots">
-        <span class="cmyk-dot cmyk-c" aria-hidden="true"></span>
-        <span class="cmyk-dot cmyk-m" aria-hidden="true"></span>
-        <span class="cmyk-dot cmyk-y" aria-hidden="true"></span>
-        <span class="cmyk-dot cmyk-k" aria-hidden="true"></span>
-        <span>FARIDABAD PLANT · SECTOR 31 / DLF INDUSTRIAL AREA · ISO 9001:2015 QMS</span>
-      </div>
-      <div class="top-spec-links">
-        <a href="tel:+911292273569">+91 129 227 3569</a>
-        <a href="mailto:zasfa.pack@gmail.com">zasfa.pack@gmail.com</a>
-      </div>
-    </div>
-  </div>
+  <main class="hero pending" id="hero" aria-roledescription="carousel" aria-label="Zasfa Packaging plant machines">
+    <div class="dot-grid" id="dotGrid" aria-hidden="true"></div>
 
-  <!-- Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Zasfa Packaging Home">
-        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="2" y="2" width="36" height="36" rx="4" fill="#17181A" />
-          <path d="M10 14L20 9L30 14V26L20 31L10 26V14Z" stroke="#F6F3EC" stroke-width="1.8" stroke-linejoin="round" />
-          <path d="M10 14L20 19.5L30 14" stroke="#B85D3B" stroke-width="1.8" stroke-linejoin="round" />
-          <path d="M20 19.5V31" stroke="#F6F3EC" stroke-width="1.6" />
+    <h1 class="word" id="wordBox">
+      <span class="sr-only">Zasfa Packaging</span>
+      <svg class="word-svg" id="wordSvg" viewBox="0 0 1357 198.5" preserveAspectRatio="none" overflow="visible" aria-hidden="true">
+        <text x="678.5" y="182" text-anchor="middle" font-size="252">ZASFA</text>
+      </svg>
+    </h1>
+
+    <canvas class="stage-canvas" id="stageCanvas" aria-hidden="true"></canvas>
+    <div class="drag-surface" id="dragSurface" aria-hidden="true"></div>
+
+    <header class="site-nav" id="siteNav">
+      <a href="b2b.html" class="menu-btn" aria-label="Back to Zasfa main website" title="Main Website">
+        <svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M0 1.2h12M0 5h12M0 8.8h12" />
         </svg>
-        <div class="brand-text">
-          <span class="brand-name">ZASFA PACKAGING</span>
-          <span class="brand-loc">Faridabad · Printing &amp; Boxes</span>
-        </div>
       </a>
+      <p class="brand-logo">Zasfa Packaging<sup>&reg;</sup></p>
+      <a href="b2b.html#contact" class="contact-btn">Contact Now</a>
+    </header>
 
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#products">Packaging Lines</a></li>
-          <li><a href="#estimator">Spec &amp; Quote</a></li>
-          <li><a href="#plant">Faridabad Plant</a></li>
-          <li><a href="#industries">Industries</a></li>
-          <li><a href="#workflow">Process</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+    <button type="button" class="arrow-btn" id="prevBtn" aria-label="Previous machine">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M15 8H1.6M7 2.4 1.4 8 7 13.6" />
+      </svg>
+    </button>
 
-      <div class="nav-actions">
-        <a href="#estimator" class="btn btn-outline btn-sm">Dieline Estimator</a>
-        <a href="#contact" class="btn btn-primary btn-sm">Request Quote</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+    <button type="button" class="arrow-btn" id="nextBtn" aria-label="Next machine">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M1 8h13.4M9 2.4 14.6 8 9 13.6" />
+      </svg>
+    </button>
+
+    <section class="spec-panel" id="specPanel" aria-labelledby="spec-heading">
+      <div class="spec-head">
+        <h2 id="spec-heading">Plant Spec Details · <span id="slideTitle">Heidelberg Speedmaster 6-Color</span></h2>
+        <a href="catalog.html" class="spec-btn">View Full Catalog</a>
+      </div>
+      <ul class="spec-list">
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <rect x="3" y="4" width="14" height="14" rx="2" />
+            <path d="M7 11h6M10 8v6" />
           </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="eyebrow">Faridabad Industrial Hub · Est. B2B Print &amp; Corrugation</span>
-          <h1>
-            Precision <span class="highlight">Offset Printing</span> &amp; Structural Packaging.
-          </h1>
-          <p class="hero-lead">
-            From high-volume FMCG mono cartons and heavy-duty 5-ply corrugated shippers to foil-stamped luxury rigid boxes — Zasfa Packaging engineers shelf-ready and transit-tested packaging from our Faridabad facility.
-          </p>
-          <div class="hero-cta">
-            <a href="#estimator" class="btn btn-copper">Configure Box &amp; Estimate Rate</a>
-            <a href="#products" class="btn btn-outline">Explore Packaging Lines</a>
-          </div>
-
-          <div class="hero-metrics">
-            <div class="metric-item">
-              <strong>250,000+</strong>
-              <span>Daily Carton Output</span>
-            </div>
-            <div class="metric-item">
-              <strong>6-Color + UV</strong>
-              <span>Sheet-Fed Offset Press</span>
-            </div>
-            <div class="metric-item">
-              <strong>±0.2 mm</strong>
-              <span>Auto Die-Cut Tolerance</span>
-            </div>
-            <div class="metric-item">
-              <strong>48 Hours</strong>
-              <span>NCR CAD Sample Turnaround</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-visual-wrap">
-          <div class="crop-frame">
-            <div class="hero-img-stage">
-              <img
-                id="heroShowcaseImg"
-                src="assets/images/hero-press.jpg"
-                alt="DEKENG.GRAPHICS printing and packaging production line inside Zasfa Packaging Sector 31 Faridabad facility"
-                class="hero-img"
-              />
-            </div>
-          </div>
-
-          <!-- Interactive 3D Rotating Carton Widget -->
-          <div class="hero-3d-widget" id="hero3dWidget" title="Drag to rotate 3D Zasfa carton">
-            <div class="hero-3d-scene">
-              <div class="box-3d box-3d--hero" id="hero3dBox">
-                <div class="box-face box-face--front">
-                  <span class="box-stamp">ZASFA</span>
-                  <span class="box-sub">SECTOR 31</span>
-                </div>
-                <div class="box-face box-face--back">
-                  <span class="box-stamp">ZASFA</span>
-                  <span class="box-sub">ISO 9001</span>
-                </div>
-                <div class="box-face box-face--right"></div>
-                <div class="box-face box-face--left"></div>
-                <div class="box-face box-face--top"><span class="box-tape"></span></div>
-                <div class="box-face box-face--bottom"></div>
-              </div>
-            </div>
-            <span class="hero-3d-caption mono">3D BOX · DRAG</span>
-          </div>
-
-          <div class="spec-floating-card">
-            <div style="min-width:0; flex:1;">
-              <div class="spec-label">Zasfa Packaging Plant · Sector 31, Faridabad</div>
-              <div class="spec-val hero-sentence-rotator" id="heroSentenceRotator">
-                Food-Grade Cartons · 3/5/7-Ply Corrugation · Rigid &amp; Window Boxes
-              </div>
-            </div>
-            <span class="mono" style="font-size: 0.75rem; color: #C79C5C;">ISO 9001</span>
-          </div>
-        </div>
-      </div>
+          <dl class="spec-dl">
+            <dt>Daily Output</dt>
+            <dd>250,000+ Boxes</dd>
+          </dl>
+        </li>
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <circle cx="10" cy="11" r="7" />
+            <path d="M10 11V6M10 11l3.5 2" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>Offset Press</dt>
+            <dd>Heidelberg 6-Color</dd>
+          </dl>
+        </li>
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <path d="M7.2 2h7.3l-2.4 6.6h5.2L6.8 20.4l2.1-7.8H3.3z" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>Die-Cut Tolerance</dt>
+            <dd>±0.2 mm</dd>
+          </dl>
+        </li>
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <circle cx="10" cy="11" r="6.5" />
+            <path d="M10 7v4l2.5 1.5" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>CAD Sample</dt>
+            <dd>48 Hours NCR</dd>
+          </dl>
+        </li>
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <path d="M3 7l7-4 7 4v8l-7 4-7-4V7z" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>Board Range</dt>
+            <dd>280–1600 GSM</dd>
+          </dl>
+        </li>
+        <li class="spec-item">
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <path d="M10 3l6 3v5c0 4-2.5 7-6 8-3.5-1-6-4-6-8V6l6-3z" />
+          </svg>
+          <dl class="spec-dl">
+            <dt>Quality Standard</dt>
+            <dd>ISO 9001:2015</dd>
+          </dl>
+        </li>
+      </ul>
     </section>
 
-    <!-- Packaging Lines & Finishes -->
-    <section class="section" id="products">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Manufacturing Capabilities</span>
-            <h2>Engineered across every board grade &amp; flute profile.</h2>
-          </div>
-          <p>
-            Select a product category below to inspect standard board GSM, fluting specifications, and print finishes produced on our Faridabad press floor.
-          </p>
-        </div>
-
-        <div class="filter-tabs" role="tablist" aria-label="Filter packaging lines">
-          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Lines (6)</button>
-          <button class="filter-tab" data-filter="cartons" role="tab" aria-selected="false">Mono Cartons</button>
-          <button class="filter-tab" data-filter="corrugated" role="tab" aria-selected="false">Corrugated &amp; E-Flute</button>
-          <button class="filter-tab" data-filter="rigid" role="tab" aria-selected="false">Rigid &amp; Luxury</button>
-          <button class="filter-tab" data-filter="commercial" role="tab" aria-selected="false">Labels &amp; Sleeves</button>
-        </div>
-
-        <div class="products-grid" id="productsGrid">
-          <!-- Card 1 -->
-          <article class="product-card" data-category="cartons">
-            <div class="product-thumb product-thumb--cutout">
-              <img src="assets/images/product-mono-carton.jpg" alt="Printed FMCG food-grade mono carton manufactured by Zasfa Packaging" />
-              <span class="product-code">ZF-MC01 · MONO CARTON</span>
-            </div>
-            <div class="product-body">
-              <h3>FMCG &amp; Food-Grade Mono Cartons</h3>
-              <p>High-speed reverse-tuck, straight-tuck, and crash-lock cartons printed on virgin food-grade FBB or duplex board with crisp barcode &amp; micro-text registration.</p>
-              <ul class="spec-list">
-                <li><span>Board Stock</span><span>280–450 GSM FBB / Food Grade</span></li>
-                <li><span>Print Process</span><span>6-Color Offset + Aqueous</span></li>
-                <li><span>MOQ</span><span>2,000 Units</span></li>
-              </ul>
-              <button class="btn btn-outline btn-sm select-spec-btn" data-type="carton">Load in Estimator →</button>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="product-card" data-category="corrugated">
-            <div class="product-thumb product-thumb--cutout">
-              <img src="assets/images/product-eflute-mailer.png" alt="Custom printed E-flute corrugated D2C mailer box manufactured by Zasfa Packaging" />
-              <span class="product-code">ZF-EF02 · E-FLUTE MAILER</span>
-            </div>
-            <div class="product-body">
-              <h3>E-Flute Litho-Laminated Mailers</h3>
-              <p>Self-locking D2C shipping mailers combining photo-realistic offset top liners with rigid micro-flute cushioning for e-commerce unboxing.</p>
-              <ul class="spec-list">
-                <li><span>Flute Profile</span><span>E-Flute (1.5 mm) / B-Flute</span></li>
-                <li><span>Top Liner</span><span>250–300 GSM Duplex / Kraft</span></li>
-                <li><span>MOQ</span><span>1,000 Units</span></li>
-              </ul>
-              <button class="btn btn-outline btn-sm select-spec-btn" data-type="mailer">Load in Estimator →</button>
-            </div>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="product-card" data-category="corrugated">
-            <div class="product-thumb">
-              <img src="assets/images/product-corrugated-line.jpg" alt="3, 5 and 7-ply corrugated sheets on Zasfa Packaging production line" />
-              <span class="product-code">ZF-CB03 · MASTER SHIPPER</span>
-            </div>
-            <div class="product-body">
-              <h3>3, 5 &amp; 7-Ply Heavy Duty Shippers</h3>
-              <p>High-ECT, high-burst-factor RSC master cartons and die-cut auto-component partitions built for Faridabad export and OEM industrial transit.</p>
-              <ul class="spec-list">
-                <li><span>Kraft Grade</span><span>150–250 GSM Virgin / Semi-Kraft</span></li>
-                <li><span>Burst Strength</span><span>18 to 32 kg/cm² Tested</span></li>
-                <li><span>MOQ</span><span>500 Units</span></li>
-              </ul>
-              <button class="btn btn-outline btn-sm select-spec-btn" data-type="shipper">Load in Estimator →</button>
-            </div>
-          </article>
-
-          <!-- Card 4 -->
-          <article class="product-card" data-category="rigid">
-            <div class="product-thumb product-thumb--cutout">
-              <img src="assets/images/product-rigid-box.jpg" alt="Matte black two-piece rigid gift box manufactured by Zasfa Packaging" />
-              <span class="product-code">ZF-RB04 · KAPPA RIGID</span>
-            </div>
-            <div class="product-body">
-              <h3>Magnetic &amp; Two-Piece Rigid Boxes</h3>
-              <p>Precision-grooved Kappa board gift boxes wrapped in textured specialty paper with custom EVA foam, velvet, or moulded pulp cavities.</p>
-              <ul class="spec-list">
-                <li><span>Core Board</span><span>1200–1600 GSM Kappa Greyboard</span></li>
-                <li><span>Embellishment</span><span>Hot Foil + Multi-level Emboss</span></li>
-                <li><span>MOQ</span><span>500 Units</span></li>
-              </ul>
-              <button class="btn btn-outline btn-sm select-spec-btn" data-type="rigid">Load in Estimator →</button>
-            </div>
-          </article>
-
-          <!-- Card 5 -->
-          <article class="product-card" data-category="cartons">
-            <div class="product-thumb product-thumb--cutout">
-              <img src="assets/images/product-window-carton.jpg" alt="Die-cut windowed retail carry carton manufactured by Zasfa Packaging" />
-              <span class="product-code">ZF-WC05 · WINDOW &amp; CARRY</span>
-            </div>
-            <div class="product-body">
-              <h3>Window-Patched &amp; Carry Cartons</h3>
-              <p>Custom die-cut window boxes, clear PET-patched cartons, and heavy-duty handle carry packs engineered for beverage, gifting, and retail shelves.</p>
-              <ul class="spec-list">
-                <li><span>Print Ink</span><span>UV-Cured Offset + Opaque White</span></li>
-                <li><span>Texture</span><span>Drip-Off UV &amp; Raised Spot UV</span></li>
-                <li><span>MOQ</span><span>2,500 Units</span></li>
-              </ul>
-              <button class="btn btn-outline btn-sm select-spec-btn" data-type="carton">Load in Estimator →</button>
-            </div>
-          </article>
-
-          <!-- Card 6 -->
-          <article class="product-card" data-category="commercial">
-            <div class="product-thumb product-thumb--cutout">
-              <img src="assets/images/product-display-tray.png" alt="Printed retail POS display tray manufactured by Zasfa Packaging" />
-              <span class="product-code">ZF-SL06 · POS &amp; SLEEVES</span>
-            </div>
-            <div class="product-body">
-              <h3>POS Display Trays, Sleeves &amp; Tags</h3>
-              <p>Countertop retail display trays, color-matched belly bands, blister backing cards, and product catalogs printed with exact Pantone consistency.</p>
-              <ul class="spec-list">
-                <li><span>Stock Range</span><span>130–350 GSM Art Card / E-Flute</span></li>
-                <li><span>Binding/Finish</span><span>Die-Cut, Scored &amp; Perforated</span></li>
-                <li><span>MOQ</span><span>3,000 Units</span></li>
-              </ul>
-              <button class="btn btn-outline btn-sm select-spec-btn" data-type="carton">Load in Estimator →</button>
-            </div>
-          </article>
-        </div>
-
-        <div style="margin-top: 2rem; text-align: center;">
-          <a href="catalog.html" class="btn btn-primary">View Full Original Product Catalog (12 Products) →</a>
-        </div>
-
-        <!-- Finishing Matrix -->
-        <div class="finishes-grid">
-          <div class="finish-card">
-            <span class="finish-badge">FIN-01 · UV &amp; TEXTURE</span>
-            <h4>Spot UV &amp; Drip-Off Coating</h4>
-            <p>High-gloss raised UV highlights paired with matte textured drip-off varnish to make logos and product photography pop on shelf.</p>
-          </div>
-          <div class="finish-card">
-            <span class="finish-badge">FIN-02 · METALLIC &amp; TACTILE</span>
-            <h4>Hot Foil &amp; Multi-Level Emboss</h4>
-            <p>Brass-die gold, copper, rose-gold, and holographic foil stamping combined with crisp blind debossing or registered embossing.</p>
-          </div>
-          <div class="finish-card">
-            <span class="finish-badge">FIN-03 · BARRIER &amp; LAMINATION</span>
-            <h4>Soft-Touch, Matte &amp; Food-Grade</h4>
-            <p>Scuff-resistant BOPP matte/velvet lamination, aqueous barrier coatings, and food-safe interior varnishes for F&amp;B and export cartons.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Spec & Dieline Quote Estimator -->
-    <section class="section section-kraft" id="estimator">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Interactive Pre-Press Tool</span>
-            <h2>Custom Box Spec &amp; Instant Estimate.</h2>
-          </div>
-          <p>
-            Adjust dimensions in millimetres to preview a live structural dieline and receive an indicative manufacturing estimate (ex-works Faridabad).
-          </p>
-        </div>
-
-        <div class="estimator-layout">
-          <div class="estimator-panel">
-            <form id="estimatorForm" class="form-grid" onsubmit="return false;">
-              <div class="form-group">
-                <label for="estCategory">Packaging Structure</label>
-                <select id="estCategory" class="form-control">
-                  <option value="carton">Mono Folding Carton (Tuck-End)</option>
-                  <option value="mailer">E-Flute Corrugated Mailer</option>
-                  <option value="shipper">5-Ply Master Corrugated Box</option>
-                  <option value="rigid">Kappa Board Rigid Box</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="estStock">Board / Ply Specification</label>
-                <select id="estStock" class="form-control">
-                  <option value="300fbb">300 GSM Virgin FBB (ITC)</option>
-                  <option value="350fbb">350 GSM Virgin FBB (Heavy)</option>
-                  <option value="eflute">E-Flute + 250 GSM Duplex Liner</option>
-                  <option value="5ply">5-Ply 180/150/150 GSM Kraft</option>
-                  <option value="kappa">1400 GSM Kappa + 150 GSM Wrap</option>
-                </select>
-              </div>
-
-              <div class="form-group full">
-                <label>Internal Dimensions (Length × Width × Height in mm)</label>
-                <div class="dims-row">
-                  <div class="dim-field">
-                    <span>Length (mm)</span>
-                    <input type="number" id="dimL" class="form-control" value="180" min="40" max="800" aria-label="Length in mm" />
-                  </div>
-                  <div class="dim-field">
-                    <span>Width (mm)</span>
-                    <input type="number" id="dimW" class="form-control" value="120" min="30" max="600" aria-label="Width in mm" />
-                  </div>
-                  <div class="dim-field">
-                    <span>Height (mm)</span>
-                    <input type="number" id="dimH" class="form-control" value="65" min="20" max="500" aria-label="Height in mm" />
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="estPrint">Print &amp; Ink Coverage</label>
-                <select id="estPrint" class="form-control">
-                  <option value="1c">1–2 Color Flexo / Offset</option>
-                  <option value="4c" selected>4-Color CMYK Offset</option>
-                  <option value="6c">6-Color CMYK + 2 Pantone / Met</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="estFinish">Surface Finish</label>
-                <select id="estFinish" class="form-control">
-                  <option value="aqueous">Aqueous Matte / Gloss Varnish</option>
-                  <option value="matte">BOPP Matte Lamination</option>
-                  <option value="spotuv">Matte Lam + Spot UV / Foil</option>
-                </select>
-              </div>
-
-              <div class="form-group full">
-                <label for="estQty">Order Quantity: <strong id="qtyLabel" class="mono">5,000</strong> units</label>
-                <input type="range" id="estQty" min="500" max="25000" step="500" value="5000" />
-              </div>
-            </form>
-          </div>
-
-          <aside class="estimator-output" aria-live="polite">
-            <div class="estimator-output-head">
-              <span class="eyebrow" style="color:#C79C5C;">Live 2D CAD &amp; 3D Box</span>
-              <div class="stage-mode-tabs" role="tablist" aria-label="Preview mode">
-                <button type="button" class="stage-mode-btn active" data-mode="split" aria-selected="true">Split</button>
-                <button type="button" class="stage-mode-btn" data-mode="3d" aria-selected="false">3D Box</button>
-                <button type="button" class="stage-mode-btn" data-mode="2d" aria-selected="false">2D CAD</button>
-              </div>
-            </div>
-            <div class="mono" id="flatSizeBadge" style="font-size:0.74rem; color:#B0B4BD; margin-top:0.35rem;">Flat: 384 × 322 mm</div>
-
-            <div class="dieline-stage" id="dielineStage" data-mode="split">
-              <div class="stage-visual-grid">
-                <div class="stage-2d-pane">
-                  <svg id="dielineSvg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Structural box dieline preview">
-                    <!-- Populated dynamically by app.js -->
-                  </svg>
-                </div>
-                <div class="stage-3d-pane" id="est3dPane" title="Drag to orbit 3D box">
-                  <div class="box-3d-scene box-3d-scene--est">
-                    <div class="box-3d box-3d--est" id="est3dBox" data-material="fbb">
-                      <div class="box-face box-face--front">
-                        <span class="box-stamp">ZASFA</span>
-                        <span class="box-dims-label" id="box3dFaceDims">180×120×65</span>
-                      </div>
-                      <div class="box-face box-face--back">
-                        <span class="box-stamp">ZASFA</span>
-                      </div>
-                      <div class="box-face box-face--right"></div>
-                      <div class="box-face box-face--left"></div>
-                      <div class="box-face box-face--top"><span class="box-tape"></span></div>
-                      <div class="box-face box-face--bottom"></div>
-                    </div>
-                  </div>
-                  <span class="box-3d-hint mono">DRAG TO SPIN 3D</span>
-                </div>
-              </div>
-              <div class="dieline-legend">
-                <span><span style="color:#C79C5C;">━━</span> Cut Line</span>
-                <span><span style="color:#4EA8DE;">- - -</span> Crease / Fold Line</span>
-                <span><span style="color:#B0B4BD;">+</span> 3D Synced to mm</span>
-              </div>
-            </div>
-
-            <div class="quote-price-box">
-              <div class="price-label">Indicative Ex-Works Faridabad Rate</div>
-              <div class="price-value" id="unitRateOutput">₹14.80 – ₹17.20 <span style="font-size:0.9rem; font-weight:400; color:#B0B4BD;">/ unit</span></div>
-            </div>
-
-            <div class="quote-meta">
-              <div><span>Estimated Batch Value</span><strong id="batchTotalOutput">₹74,000 – ₹86,000</strong></div>
-              <div><span>Die / Plate Setup</span><strong id="toolingNoteOutput">One-time Die + CTP Plates</strong></div>
-              <div><span>Production Lead Time</span><strong id="leadTimeOutput">7–9 Working Days</strong></div>
-            </div>
-
-            <button type="button" id="applySpecToFormBtn" class="btn btn-copper" style="width:100%;">
-              Send This Spec to Faridabad Plant →
-            </button>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Faridabad Plant Infrastructure -->
-    <section class="section section-dark" id="plant">
-      <div class="container plant-grid">
-        <div>
-          <span class="eyebrow" style="color:#C79C5C;">Faridabad Manufacturing Floor</span>
-          <h2 style="font-family:var(--font-display); font-size:clamp(1.85rem, 3vw, 2.5rem); line-height:1.12; margin:0.6rem 0 1rem;">
-            In-house pre-press, offset printing, corrugation &amp; QC lab under one roof.
-          </h2>
-          <p style="color:var(--ink-inverse-muted); margin-bottom:2rem;">
-            Located inside Faridabad's primary industrial corridor, our facility removes multi-vendor delays by handling CTP plate-making, sheet-fed offset printing, flute lamination, die-cutting, and carton gluing in a single controlled workflow.
-          </p>
-
-          <div class="machine-list">
-            <div class="machine-item">
-              <div>
-                <h4>6-Color + Coater Sheet-Fed Offset Press</h4>
-                <p>Closed-loop spectrophotometric ink control for exact Pantone &amp; brand consistency up to 40" sheet format.</p>
-              </div>
-              <span class="machine-tag">15,000 SPH</span>
-            </div>
-            <div class="machine-item">
-              <div>
-                <h4>Automatic Flatbed Die-Cutter &amp; Stripper</h4>
-                <p>Laser-cut birch plywood dies delivering clean tear-free creases and high-speed waste stripping.</p>
-              </div>
-              <span class="machine-tag">±0.2 mm</span>
-            </div>
-            <div class="machine-item">
-              <div>
-                <h4>5-Ply Automatic Corrugation &amp; Litho-Lam Line</h4>
-                <p>Moisture-controlled B, C, E, and micro-flute lamination with inline edge-crush &amp; bursting strength QC.</p>
-              </div>
-              <span class="machine-tag">ISO QC LAB</span>
-            </div>
-            <div class="machine-item">
-              <div>
-                <h4>High-Speed Folder-Gluer &amp; Rigid Box Line</h4>
-                <p>Crash-lock bottom, 4/6-corner tray gluing, window patching, and automated V-grooving for Kappa boards.</p>
-              </div>
-              <span class="machine-tag">250K / DAY</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="plant-gallery">
-          <div class="plant-photo-frame plant-photo-frame--wide">
-            <img src="assets/images/factory-floor.jpg" data-parallax="0.06" alt="Inside Zasfa Packaging manufacturing floor in Faridabad showing sheet-fed corrugation and laminating lines" />
-          </div>
-          <div class="plant-photo-frame">
-            <img src="assets/images/factory-machine.jpg" data-parallax="0.08" alt="VIG.GRAPHICS high-speed flute lamination and corrugation press operating at Zasfa Packaging Faridabad" />
-          </div>
-          <div class="plant-photo-frame">
-            <img src="assets/images/plant-qc-lab.jpg" data-parallax="0.08" alt="Digital bursting strength testing inside Zasfa Packaging ISO 9001 quality control lab in DLF Industrial Area" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Industries Served -->
-    <section class="section" id="industries">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Sector Expertise</span>
-            <h2>Built for Delhi NCR's diverse industrial &amp; D2C brands.</h2>
-          </div>
-          <p>
-            From Faridabad's automotive and engineering clusters to Gurgaon and Noida's fast-growing consumer brands, we engineer boxes tuned to your supply chain.
-          </p>
-        </div>
-
-        <div class="industries-grid">
-          <article class="industry-card">
-            <span class="industry-num">01 / AUTO &amp; OEM</span>
-            <h3>Auto Parts &amp; Engineering</h3>
-            <p>Oil-resistant mono cartons, heavy 5/7-ply export shippers, and VCI/partitioned master boxes for Faridabad OEM suppliers.</p>
-          </article>
-          <article class="industry-card">
-            <span class="industry-num">02 / PHARMA</span>
-            <h3>Pharmaceuticals &amp; Healthcare</h3>
-            <p>Virgin FBB cartons with Braille embossing, anti-counterfeit micro-text, serialized GS1 barcodes, and blister cards.</p>
-          </article>
-          <article class="industry-card">
-            <span class="industry-num">03 / FMCG &amp; F&amp;B</span>
-            <h3>Food, Spices &amp; Beverages</h3>
-            <p>Odour-free food-grade inks, grease-barrier coatings, and high-visibility retail display cartons.</p>
-          </article>
-          <article class="industry-card">
-            <span class="industry-num">04 / E-COMMERCE</span>
-            <h3>D2C, Apparel &amp; Footwear</h3>
-            <p>Custom E-flute corrugated mailers with inside-out printing, tamper-evident tear strips, and shoe/garment boxes.</p>
-          </article>
-          <article class="industry-card">
-            <span class="industry-num">05 / LUXURY</span>
-            <h3>Cosmetics &amp; Gifting</h3>
-            <p>Velvet-laminated rigid boxes, metallic foil stamping, and custom EVA/velvet tray inserts for festive &amp; beauty lines.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4-Step Workflow & FAQ -->
-    <section class="section section-kraft" id="workflow">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Order Execution</span>
-            <h2>From artwork dieline to factory dispatch in four checkpoints.</h2>
-          </div>
-          <p>
-            Transparent proofing and batch testing ensure zero surprises on your assembly or fulfillment line.
-          </p>
-        </div>
-
-        <div class="workflow-grid" style="margin-bottom:4rem;">
-          <div class="workflow-step">
-            <span class="step-num">STEP 01</span>
-            <h3>CAD Dieline &amp; White Dummy</h3>
-            <p>Share your product dimensions; our structural team cuts a physical unprinted board dummy within 48 hours across Delhi NCR.</p>
-          </div>
-          <div class="workflow-step">
-            <span class="step-num">STEP 02</span>
-            <h3>Pre-Press &amp; Wet Proofing</h3>
-            <p>We verify bleed, trapping, barcode scannability, and Pantone targets before generating CTP printing plates.</p>
-          </div>
-          <div class="workflow-step">
-            <span class="step-num">STEP 03</span>
-            <h3>Print, Laminate &amp; Die-Cut</h3>
-            <p>Production runs on our 6-color press, followed by UV/foil finishing, corrugation, and precision flatbed die-cutting.</p>
-          </div>
-          <div class="workflow-step">
-            <span class="step-num">STEP 04</span>
-            <h3>Lab QC &amp; Fleet Dispatch</h3>
-            <p>Every lot undergoes GSM, rub-resistance, and Burst/ECT checks before palletized delivery across NCR and Pan-India.</p>
-          </div>
-        </div>
-
-        <div class="section-header" style="margin-bottom:1.75rem;">
-          <div>
-            <span class="eyebrow">Procurement FAQ</span>
-            <h2>Common print &amp; MOQ questions.</h2>
-          </div>
-        </div>
-
-        <div class="faq-list" id="faqList">
-          <div class="faq-item open">
-            <button class="faq-trigger" aria-expanded="true">
-              <span>What are your Minimum Order Quantities (MOQs)?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                <p>For 3/5-ply corrugated shippers and Kappa rigid boxes, MOQ starts at 500 units. Custom E-flute mailers start at 1,000 units, and high-speed offset mono cartons generally start at 2,000 units per SKU (gang-runs available for multi-variant orders).</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false">
-              <span>Can we get a physical sample before placing a bulk order?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                <p>Yes. We provide CAD-cut blank structural dummies in 48 hours to verify product fit, plus digital/machine wet proofs for color sign-off prior to bulk tooling and production.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false">
-              <span>Do you deliver outside Faridabad &amp; Delhi NCR?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                <p>While we operate daily dedicated fleet dispatches across Faridabad, Ballabgarh, Noida, Gurugram, Manesar, and Delhi, we also supply shrink-wrapped, palletized bulk consignments Pan-India via trusted transport partners.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false">
-              <span>What artwork file formats do you accept?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                <p>We accept print-ready vector PDFs, Adobe Illustrator (.ai), or CorelDRAW (.cdr) files in CMYK/Pantone with fonts outlined and a 3 mm bleed. Our pre-press studio can also adapt your artwork onto our exact die template free of charge.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Quote Form -->
-    <section class="section" id="contact">
-      <div class="container contact-grid">
-        <div>
-          <span class="eyebrow">Visit or Connect</span>
-          <h2 style="font-family:var(--font-display); font-size:clamp(1.85rem, 3vw, 2.5rem); line-height:1.12; margin:0.6rem 0 1rem;">
-            Talk directly with our Faridabad packaging engineers.
-          </h2>
-          <p style="color:var(--ink-secondary); margin-bottom:1.5rem;">
-            Send your box dimensions, estimated volume, or sample request. Our estimation desk responds with formal GST-compliant pricing within 4 business hours.
-          </p>
-
-          <div class="contact-detail-list">
-            <div class="contact-detail">
-              <span>Manufacturing Unit</span>
-              <strong>Zasfa Packaging — 14th Milestone, Old Sher Shah Suri Marg, DLF Industrial Area, Sector 31, Faridabad, Haryana – 121003</strong>
-            </div>
-            <div class="contact-detail">
-              <span>Phone</span>
-              <strong><a href="tel:+911292273569">+91 129 227 3569</a> / <a href="tel:+911292273470">0129-2273470</a></strong>
-            </div>
-            <div class="contact-detail">
-              <span>Email</span>
-              <strong><a href="mailto:zasfa.pack@gmail.com">zasfa.pack@gmail.com</a> / <a href="mailto:zasfapackaging@yahoo.com">zasfapackaging@yahoo.com</a></strong>
-            </div>
-            <div class="contact-detail">
-              <span>Operating Hours</span>
-              <strong>Monday – Saturday · 9:00 AM – 8:30 PM</strong>
-            </div>
-          </div>
-
-          <div class="ncr-corridor-box">
-            <strong>Delhi NCR Rapid Logistics Coverage</strong>
-            Daily dispatch routes from DLF Industrial Area (Sector 31) covering Faridabad (NIT, Sector 24/25, IMT), Ballabgarh, Okhla, Gurugram, Manesar, Noida, and Kundli/Baddi pharma corridors.
-          </div>
-
-          <figure class="factory-address-photo">
-            <div class="factory-photo-frame">
-              <img
-                src="assets/images/factory-aerial.jpg"
-                data-parallax="0.06"
-                alt="Aerial view of Zasfa Packaging plant and loading bay in Sector 31, Faridabad"
-              />
-            </div>
-            <figcaption class="factory-address-caption">
-              <div>
-                <strong>Zasfa Packaging · Sector 31, Faridabad</strong>
-                <span>14th Milestone, Old Sher Shah Suri Marg, DLF Industrial Area, Haryana – 121003</span>
-              </div>
-              <a
-                href="https://maps.google.com/?q=Zasfa+Packaging+14th+Milestone+Sher+Shah+Suri+Marg+DLF+Industrial+Area+Sector+31+Faridabad+Haryana+121003"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline btn-sm"
-              >Open in Maps →</a>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="contact-card">
-          <h3 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:0.35rem;">Request Custom Quote / Sample</h3>
-          <p style="font-size:0.88rem; color:var(--ink-secondary); margin-bottom:1.4rem;">Attach or paste your spec from the estimator above for an exact factory quote.</p>
-
-          <form id="quoteForm" class="form-grid">
-            <div class="form-group">
-              <label for="cName">Your Name *</label>
-              <input type="text" id="cName" class="form-control" placeholder="e.g. Aarav Sharma" required />
-            </div>
-            <div class="form-group">
-              <label for="cCompany">Company / Brand *</label>
-              <input type="text" id="cCompany" class="form-control" placeholder="e.g. Aravalli Foods Pvt. Ltd." required />
-            </div>
-            <div class="form-group">
-              <label for="cPhone">Phone / WhatsApp *</label>
-              <input type="tel" id="cPhone" class="form-control" placeholder="+91 98XXX XXXXX" required />
-            </div>
-            <div class="form-group">
-              <label for="cEmail">Work Email *</label>
-              <input type="email" id="cEmail" class="form-control" placeholder="procurement@company.com" required />
-            </div>
-            <div class="form-group full">
-              <label for="cSpec">Packaging Requirement &amp; Dimensions</label>
-              <textarea id="cSpec" rows="4" class="form-control" placeholder="Specify box type, L × W × H (mm), board GSM/ply, print finishes, and order quantity..."></textarea>
-            </div>
-            <div class="form-group full">
-              <button type="submit" id="quoteSubmitBtn" class="btn btn-primary" style="width:100%;">Submit Quote Request to Faridabad Plant</button>
-              <div id="quoteFormStatus" class="form-status-msg" role="alert"></div>
-            </div>
-          </form>
-
-          <div class="quote-tracker-box">
-            <div class="tracker-label mono">Already Submitted? Track Quote Status</div>
-            <form id="quoteTrackForm" class="tracker-row">
-              <input type="text" id="trackRefInput" class="form-control" placeholder="Enter Ref ID (e.g. ZF-2026-1234)" required />
-              <button type="submit" class="btn btn-outline btn-sm">Track</button>
-            </form>
-            <div id="trackResult" class="tracker-result" aria-live="polite"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <p class="sr-only" id="liveStatus" aria-live="polite"></p>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="brand" style="margin-bottom:0.9rem;">
-            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="2" y="2" width="36" height="36" rx="4" fill="#1F2227" stroke="#353941" />
-              <path d="M10 14L20 9L30 14V26L20 31L10 26V14Z" stroke="#F6F3EC" stroke-width="1.8" stroke-linejoin="round" />
-              <path d="M10 14L20 19.5L30 14" stroke="#B85D3B" stroke-width="1.8" stroke-linejoin="round" />
-              <path d="M20 19.5V31" stroke="#F6F3EC" stroke-width="1.6" />
-            </svg>
-            <div class="brand-text">
-              <span class="brand-name" style="color:#F6F3EC;">ZASFA PACKAGING</span>
-              <span class="brand-loc">Faridabad · Haryana</span>
-            </div>
-          </div>
-          <p style="font-size:0.86rem; color:#B0B4BD; max-width:34ch;">
-            Precision offset printing, corrugated shipping boxes, and luxury rigid packaging manufactured in Faridabad for India's leading industrial and consumer brands.
-          </p>
-        </div>
+  <script>
+    (() => {
+      'use strict';
 
-        <div>
-          <h4>Packaging Lines</h4>
-          <ul class="footer-links">
-            <li><a href="#products">FMCG &amp; Pharma Cartons</a></li>
-            <li><a href="#products">E-Flute Mailer Boxes</a></li>
-            <li><a href="#products">3/5/7-Ply Corrugated</a></li>
-            <li><a href="#products">Kappa Rigid Boxes</a></li>
-          </ul>
-        </div>
+      const SLIDES = [
+        { name: 'Heidelberg Speedmaster 6-Color', rgb: [120, 41, 86], src: 'assets/images/zasfa-heidelberg.jpg' },
+        { name: 'VIG.GRAPHICS Flute Laminator', rgb: [3, 56, 120], src: 'assets/images/zasfa-vig.jpg' },
+        { name: 'DEKENG.GRAPHICS UV & Coating', rgb: [89, 52, 41], src: 'assets/images/zasfa-uv-line.jpg' },
+        { name: 'Sector 31 Solar Plant & Fleet', rgb: [91, 68, 167], src: 'assets/images/zasfa-plant-aerial.jpg' },
+      ];
 
-        <div>
-          <h4>Engineering</h4>
-          <ul class="footer-links">
-            <li><a href="#estimator">CAD Dieline Estimator</a></li>
-            <li><a href="#plant">6-Color Offset Press</a></li>
-            <li><a href="#plant">Burst &amp; ECT QC Lab</a></li>
-            <li><a href="#workflow">Artwork Guidelines</a></li>
-            <li><a href="admin.html">Estimation Desk (Admin)</a></li>
-          </ul>
-        </div>
+      const GRAD_STOPS = [
+        { row: 0, amt: -0.34 }, { row: 70, amt: -0.26 }, { row: 120, amt: -0.20 },
+        { row: 200, amt: -0.08 }, { row: 248, amt: 0 }, { row: 300, amt: 0.08 },
+        { row: 380, amt: 0.21 }, { row: 450, amt: 0.36 }, { row: 530, amt: 0.53 },
+        { row: 610, amt: 0.66 }, { row: 700, amt: 0.755 }, { row: 810, amt: 0.82 },
+      ];
 
-        <div>
-          <h4>Faridabad Plant</h4>
-          <ul class="footer-links">
-            <li>14th Milestone, Old Sher Shah Suri Marg</li>
-            <li>DLF Industrial Area, Sector 31</li>
-            <li>Faridabad, Haryana – 121003</li>
-            <li><a href="tel:+911292273569">+91 129 227 3569</a> / <a href="tel:+911292273470">0129-2273470</a></li>
-            <li><a href="mailto:zasfa.pack@gmail.com">zasfa.pack@gmail.com</a></li>
-            <li><a href="mailto:zasfapackaging@yahoo.com">zasfapackaging@yahoo.com</a></li>
-          </ul>
-        </div>
-      </div>
+      const SIDE_SCALE = 0.60;
+      const MOVE_MS = 1400;
+      const REST_MS = 2400;
 
-      <div class="footer-bottom">
-        <span>© <span id="yearSpan"></span> Zasfa Packaging, Faridabad. All rights reserved.</span>
-        <span class="mono">CMYK · PMS · ISO 9001:2015 QMS</span>
-      </div>
-    </div>
-  </footer>
+      const hero = document.getElementById('hero');
+      const dotGrid = document.getElementById('dotGrid');
+      const wordBox = document.getElementById('wordBox');
+      const canvas = document.getElementById('stageCanvas');
+      const dragSurface = document.getElementById('dragSurface');
+      const siteNav = document.getElementById('siteNav');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const specPanel = document.getElementById('specPanel');
+      const slideTitle = document.getElementById('slideTitle');
+      const liveStatus = document.getElementById('liveStatus');
 
-  <!-- Confirmation Modal -->
-  <div class="modal-backdrop" id="quoteModal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box" data-lenis-prevent>
-      <span class="eyebrow">Request Logged</span>
-      <h3 id="modalTitle">Your specification has been received.</h3>
-      <p style="font-size:0.9rem; color:var(--ink-secondary);">
-        Our Faridabad estimation team will review board availability and share your formal GST quotation within 4 business hours.
-      </p>
-      <div class="modal-summary" id="modalSummary"></div>
-      <button type="button" id="closeModalBtn" class="btn btn-primary" style="width:100%;">Close Window</button>
-    </div>
-  </div>
+      const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = reducedMotionMQ.matches;
 
-  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="app.js"></script>
+      let W = 1440;
+      let H = 810;
+      let dpr = 1;
+
+      const geom = {
+        wordLeft: 22.5, wordTop: 159, wordW: 1357, wordH: 198.5,
+        cardCx: 720, cardCy: 430, cardW: 660, cardH: 396, groundY: 628, step: 776,
+      };
+
+      let pos = 0;
+      let anim = null;
+      let queuedDir = 0;
+      let autoplayTimer = null;
+      let revealed = false;
+      let loadedImgs = [];
+      let rafId = null;
+      let drag = null;
+
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+      function mod4(i) { return ((i % 4) + 4) % 4; }
+
+      function sampleBezierX(t) { const u = 1 - t; return 3 * u * u * t * 0.51 + t * t * t; }
+      function sampleBezierY(t) { const u = 1 - t; return 3 * u * t * t * 0.98 + t * t * t; }
+
+      function ease(x) {
+        if (x <= 0) return 0;
+        if (x >= 1) return 1;
+        let lo = 0, hi = 1;
+        for (let i = 0; i < 24; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (sampleBezierX(mid) < x) lo = mid; else hi = mid;
+        }
+        return sampleBezierY(0.5 * (lo + hi));
+      }
+
+      function inverseEase(y) {
+        if (y <= 0) return 0;
+        if (y >= 1) return 1;
+        let lo = 0, hi = 1;
+        for (let i = 0; i < 24; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (sampleBezierY(mid) < y) lo = mid; else hi = mid;
+        }
+        return sampleBezierX(0.5 * (lo + hi));
+      }
+
+      function computeLayout() {
+        W = hero.clientWidth || window.innerWidth;
+        H = hero.clientHeight || window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const ratio = W / Math.max(1, H);
+        const tier = ratio < 1.2 ? 'tall' : H <= 500 || W < 900 ? 'short' : 'wide';
+        hero.classList.remove('wide', 'short', 'tall');
+        hero.classList.add(tier);
+
+        const u = tier === 'wide' ? Math.min(W / 1440, H / 810) : 1;
+        hero.style.setProperty('--u', `${u}px`);
+        const panelTop = specPanel.getBoundingClientRect().top;
+
+        if (tier === 'wide' || tier === 'short') {
+          const uw = tier === 'wide' ? Math.min(W / 1440, H / 810) : Math.min(W / 1440, (panelTop - 56) / 478);
+          const ox = W / 2 - 720 * uw;
+          let oy = tier === 'wide' ? (H - 810 * uw) * 0.5 : 46 + (panelTop - 46 - 478 * uw) / 2 - 150 * uw;
+          const room = panelTop - 8 - (oy + 628 * uw);
+          if (tier === 'wide' && room < 0) oy += room;
+
+          geom.wordLeft = ox + 22.5 * uw;
+          geom.wordTop = oy + 150 * uw;
+          geom.wordW = 1357 * uw;
+          geom.wordH = 198.5 * uw;
+
+          geom.cardW = 660 * uw;
+          geom.cardH = 380 * uw;
+          geom.cardCx = ox + 720 * uw;
+          geom.cardCy = oy + 435 * uw;
+          geom.groundY = geom.cardCy + geom.cardH / 2;
+          geom.step = 776 * uw;
+
+          const arrowD = Math.max(28, 36 * uw);
+          const ay = geom.cardCy;
+          prevBtn.style.left = `${ox + 229 * uw}px`; prevBtn.style.top = `${ay}px`;
+          prevBtn.style.width = `${arrowD}px`; prevBtn.style.height = `${arrowD}px`;
+          nextBtn.style.left = `${ox + 1211 * uw}px`; nextBtn.style.top = `${ay}px`;
+          nextBtn.style.width = `${arrowD}px`; nextBtn.style.height = `${arrowD}px`;
+        } else {
+          const navBottom = 58;
+          const band = panelTop - navBottom;
+          const wordK = (W - 14) / 1357;
+          const cardW = 0.88 * W;
+          const cardH = cardW * 0.62;
+          const arrowD = H >= 720 ? 44 : 38;
+          const gap = 12 + arrowD;
+          const k = Math.min(1, (band - 20 - gap) / (80 * wordK + cardH));
+          const top = navBottom + (band - (80 * wordK + cardH) * k - gap) / 2;
+
+          geom.wordW = 1357 * wordK * k;
+          geom.wordLeft = (W - geom.wordW) / 2;
+          geom.wordTop = top;
+          geom.wordH = 198.5 * wordK * k;
+
+          geom.cardW = cardW * k;
+          geom.cardH = cardH * k;
+          geom.cardCx = W / 2;
+          geom.cardCy = top + 72 * wordK * k + geom.cardH / 2;
+          geom.groundY = geom.cardCy + geom.cardH / 2;
+          geom.step = W / 2 + (geom.cardW * SIDE_SCALE) / 2;
+
+          const ay = geom.groundY + 12 + arrowD / 2;
+          prevBtn.style.left = `${W / 2 - 0.85 * arrowD}px`; prevBtn.style.top = `${ay}px`;
+          prevBtn.style.width = `${arrowD}px`; prevBtn.style.height = `${arrowD}px`;
+          nextBtn.style.left = `${W / 2 + 0.85 * arrowD}px`; nextBtn.style.top = `${ay}px`;
+          nextBtn.style.width = `${arrowD}px`; nextBtn.style.height = `${arrowD}px`;
+        }
+
+        wordBox.style.left = `${geom.wordLeft}px`;
+        wordBox.style.top = `${geom.wordTop}px`;
+        wordBox.style.width = `${geom.wordW}px`;
+        wordBox.style.height = `${geom.wordH}px`;
+
+        const s = geom.cardW / 660;
+        const tileW = Math.max(22, 45.4 * s);
+        const tileH = Math.max(20, 41 * s);
+        const posX = (((W / 2 - tileW / 2) % tileW) + tileW) % tileW;
+        dotGrid.style.height = `${geom.wordTop + 0.75 * geom.wordH}px`;
+        dotGrid.style.backgroundImage = 'radial-gradient(circle, rgba(255,255,255,.29) 0, rgba(255,255,255,.29) 1.15px, transparent 1.75px)';
+        dotGrid.style.backgroundSize = `${tileW}px ${tileH}px`;
+        dotGrid.style.backgroundPosition = `${posX}px ${31 * s - tileH / 2}px`;
+
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+
+      function mapRowToScreen(row) {
+        if (row <= 159) return clamp((row / 159) * geom.wordTop, 0, H);
+        if (row <= 628) return clamp(geom.wordTop + ((row - 159) / (628 - 159)) * (geom.groundY - geom.wordTop), 0, H);
+        return clamp(geom.groundY + ((row - 628) / (810 - 628)) * (H - geom.groundY), 0, H);
+      }
+
+      function renderBackground() {
+        const base = Math.floor(pos);
+        const frac = pos - base;
+        const c0 = SLIDES[mod4(base)].rgb;
+        const c1 = SLIDES[mod4(base + 1)].rgb;
+        const r = c0[0] + (c1[0] - c0[0]) * frac;
+        const g = c0[1] + (c1[1] - c0[1]) * frac;
+        const b = c0[2] + (c1[2] - c0[2]) * frac;
+
+        const stops = GRAD_STOPS.map((st) => {
+          const t = st.amt;
+          const sr = t < 0 ? Math.round(r * (1 + t)) : Math.round(r + (255 - r) * t);
+          const sg = t < 0 ? Math.round(g * (1 + t)) : Math.round(g + (255 - g) * t);
+          const sb = t < 0 ? Math.round(b * (1 + t)) : Math.round(b + (255 - b) * t);
+          return `rgb(${sr},${sg},${sb}) ${mapRowToScreen(st.row).toFixed(2)}px`;
+        });
+
+        hero.style.backgroundImage = `linear-gradient(to bottom, ${stops.join(', ')})`;
+        document.documentElement.style.backgroundColor = `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
+      }
+
+      function drawRoundedImage(ctx, img, x, y, w, h, radius, blurPx, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (blurPx > 0.2) ctx.filter = `blur(${blurPx.toFixed(1)}px)`;
+
+        // Ground shadow
+        ctx.save();
+        ctx.translate(x + w / 2, y + h + 10);
+        ctx.scale(w * 0.48, 16);
+        const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        sg.addColorStop(0, 'rgba(10, 7, 10, 0.36)');
+        sg.addColorStop(1, 'rgba(10, 7, 10, 0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Rounded photo frame
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, radius);
+        ctx.clip();
+
+        const imgAspect = img.naturalWidth / Math.max(1, img.naturalHeight);
+        const boxAspect = w / Math.max(1, h);
+        let dw = w, dh = h, dx = x, dy = y;
+        if (imgAspect > boxAspect) {
+          dw = h * imgAspect;
+          dx = x - (dw - w) / 2;
+        } else {
+          dh = w / imgAspect;
+          dy = y - (dh - h) / 2;
+        }
+        ctx.drawImage(img, dx, dy, dw, dh);
+
+        // Crisp subtle border
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderFrame() {
+        renderBackground();
+        const ctx = canvas.getContext('2d');
+        if (!ctx || !loadedImgs.length) return;
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.scale(dpr, dpr);
+
+        const center = Math.round(pos);
+        const items = [];
+        for (let i = center - 2; i <= center + 2; i++) {
+          const o = i - pos;
+          const absO = Math.abs(o);
+          const t = Math.min(1, absO);
+          const s = 1 + (SIDE_SCALE - 1) * t;
+          const cx = geom.cardCx + o * geom.step;
+          const cy = geom.cardCy - 36 * t;
+          const w = geom.cardW * s;
+          const h = geom.cardH * s;
+          const left = cx - w / 2;
+          const top = cy - h / 2;
+          if (left + w < -40 || left > W + 40) continue;
+          items.push({
+            slideIndex: mod4(i),
+            dist: absO,
+            left, top, w, h,
+            radius: 16 * s,
+            blur: 4.5 * t,
+            alpha: 1 - 0.16 * t,
+          });
+        }
+
+        items.sort((a, b) => b.dist - a.dist);
+        for (const it of items) {
+          const img = loadedImgs[it.slideIndex];
+          if (img) drawRoundedImage(ctx, img, it.left, it.top, it.w, it.h, it.radius, it.blur, it.alpha);
+        }
+      }
+
+      function clearAutoplay() {
+        if (autoplayTimer) { clearTimeout(autoplayTimer); autoplayTimer = null; }
+      }
+
+      function scheduleAutoplay(delayMs = REST_MS) {
+        clearAutoplay();
+        if (reducedMotion || !revealed || drag || document.hidden || anim) return;
+        autoplayTimer = setTimeout(() => {
+          autoplayTimer = null;
+          if (!anim && !drag && !document.hidden && !reducedMotion) startMove(Math.round(pos) + 1, false);
+        }, delayMs);
+      }
+
+      function updateSlideLabel(idx) {
+        const name = SLIDES[mod4(idx)].name;
+        slideTitle.textContent = name;
+        liveStatus.textContent = name;
+      }
+
+      function startMove(target, announce, startOffsetMs = 0) {
+        clearAutoplay();
+        updateSlideLabel(target);
+        if (reducedMotion) {
+          pos = target; anim = null; queuedDir = 0; renderFrame(); return;
+        }
+        const from = startOffsetMs > 0 ? target - Math.sign(target - pos || 1) : pos;
+        anim = { from, to: target, start: performance.now() - startOffsetMs, duration: MOVE_MS };
+        if (!rafId) rafId = requestAnimationFrame(stepLoop);
+      }
+
+      function stepLoop(now) {
+        rafId = null;
+        if (anim) {
+          const x = clamp((now - anim.start) / anim.duration, 0, 1);
+          pos = anim.from + (anim.to - anim.from) * ease(x);
+          renderFrame();
+          if (x >= 1) {
+            const landed = anim.to;
+            pos = landed; anim = null; renderFrame();
+            if (queuedDir !== 0) {
+              const dir = queuedDir; queuedDir = 0; startMove(landed + dir, true); return;
+            }
+            scheduleAutoplay(REST_MS);
+          } else {
+            rafId = requestAnimationFrame(stepLoop);
+          }
+        }
+      }
+
+      function handleArrow(dir) {
+        if (drag) return;
+        clearAutoplay();
+        if (anim) queuedDir = dir;
+        else startMove(Math.round(pos) + dir, true);
+      }
+
+      prevBtn.addEventListener('click', () => handleArrow(-1));
+      nextBtn.addEventListener('click', () => handleArrow(1));
+
+      dragSurface.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        anim = null;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        queuedDir = 0; clearAutoplay();
+        drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startPos: pos, active: false, trail: [{ x: e.clientX, t: performance.now() }] };
+        try { dragSurface.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      dragSurface.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.startX;
+        const dy = e.clientY - drag.startY;
+        if (!drag.active) {
+          if (Math.hypot(dx, dy) < 5) return;
+          if (Math.abs(dx) <= Math.abs(dy)) { drag = null; scheduleAutoplay(REST_MS); return; }
+          drag.active = true;
+          dragSurface.classList.add('dragging');
+        }
+        pos = drag.startPos - dx / Math.max(1, geom.step);
+        drag.trail.push({ x: e.clientX, t: performance.now() });
+        const cutoff = performance.now() - 90;
+        while (drag.trail.length > 1 && drag.trail[0].t < cutoff) drag.trail.shift();
+        renderFrame();
+      });
+
+      function finishDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const d = drag; drag = null; dragSurface.classList.remove('dragging');
+        if (!d.active) { scheduleAutoplay(REST_MS); return; }
+        const last = d.trail[d.trail.length - 1];
+        const first = d.trail[0];
+        const dt = last.t - first.t;
+        const speed = dt > 0 ? (last.x - first.x) / dt : 0;
+        let target = Math.round(pos);
+        if (Math.abs(speed) > 0.45) target = speed < 0 ? Math.ceil(pos) : Math.floor(pos);
+        const remaining = clamp(Math.abs(target - pos), 0, 1);
+        startMove(target, true, inverseEase(1 - remaining) * MOVE_MS);
+      }
+
+      dragSurface.addEventListener('pointerup', finishDrag);
+      dragSurface.addEventListener('pointercancel', finishDrag);
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => { computeLayout(); renderFrame(); }).observe(hero);
+      } else {
+        window.addEventListener('resize', () => { computeLayout(); renderFrame(); });
+      }
+
+      function revealHero() {
+        if (revealed) return;
+        revealed = true;
+        hero.classList.remove('pending');
+        if (!reducedMotion && typeof hero.animate === 'function') {
+          [
+            { el: wordBox, delay: 0 },
+            { el: canvas, delay: 60 },
+            { el: siteNav, delay: 120 },
+            { el: prevBtn, delay: 150 },
+            { el: nextBtn, delay: 150 },
+            { el: specPanel, delay: 150 },
+          ].forEach((item) => {
+            item.el.animate([{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }], {
+              duration: 850, delay: item.delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards',
+            });
+          });
+        }
+        scheduleAutoplay(3000);
+      }
+
+      computeLayout();
+      renderFrame();
+
+      Promise.all(
+        SLIDES.map((s) => new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = s.src;
+        }))
+      ).then((imgs) => {
+        loadedImgs = imgs;
+        renderFrame();
+        requestAnimationFrame(revealHero);
+      });
+    })();
+  </script>
 </body>
 </html>
